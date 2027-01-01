@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teola Outreach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=14">
+</head>
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<!-- Экран авторизации -->
+<section class="auth-screen" id="auth-screen" hidden>
+    <div class="auth-card">
+        <div class="auth-logo">T</div>
+        <div class="auth-brand">TEOLA</div>
+        <div class="auth-subtitle">OUTREACH STUDIO</div>
+
+        <div class="auth-heading">
+            <h1 id="auth-title">Вход в аккаунт</h1>
+        </div>
+
+        <form id="login-form" class="auth-form">
+            <div class="auth-input-wrap">
+                <span class="auth-field-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                    </svg>
+                </span>
+                <input type="text" id="login-email" autocomplete="username"
+                       placeholder="Логин или почта" required>
+            </div>
+
+            <div class="auth-input-wrap">
+                <span class="auth-field-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                    </svg>
+                </span>
+                <input type="text" id="login-password"
+                       autocomplete="current-password"
+                       placeholder="Пароль" required>
+                <button type="button" class="auth-password-toggle"
+                        id="login-password-toggle"
+                        aria-label="Показать пароль"
+                        aria-pressed="false">
+                    <svg class="eye-open" viewBox="0 0 24 24">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <svg class="eye-closed" viewBox="0 0 24 24">
+                        <path d="m3 3 18 18"></path>
+                        <path d="M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8"></path>
+                        <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="auth-options">
+                <label class="remember-option">
+                    <input type="checkbox" id="remember-me">
+                    <span class="remember-switch"></span>
+                    <span>Запомнить меня</span>
+                </label>
+
+                <button type="button" class="forgot-password-button"
+                        id="forgot-password-button">
+                    Забыли пароль?
+                </button>
+            </div>
+
+                       <button type="submit" class="primary-btn auth-submit">
+                Войти <span>⟶</span>
+            </button>
+
+            <div class="social-login">
+                <div class="social-login-divider">
+                    <span></span>
+                    <p>ИЛИ</p>
+                    <span></span>
+                </div>
+
+                <div class="social-login-buttons">
+                    <button type="button" class="social-login-btn google-login">
+                        <svg viewBox="0 0 48 48" aria-hidden="true">
+                            <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/>
+                            <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/>
+                            <path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/>
+                            <path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3c1.6-4.8 6.1-8.3 11.4-8.3z"/>
+                        </svg>
+                        <span>Google</span>
+                    </button>
+
+                    <button type="button" class="social-login-btn yandex-login">
+                        <svg viewBox="0 0 48 48" aria-hidden="true">
+                            <circle cx="24" cy="24" r="22" fill="#FC3F1D"/>
+                            <path d="M27.2 12h-3.4c-5.1 0-8.1 2.6-8.1 7.1 0 3.6 1.7 5.7 4.8 7.8L15 37h5.1l6.1-10.1-2.1-1.4c-2.7-1.8-4-3.2-4-6.2 0-2.7 1.5-4.2 4.2-4.2h2.1V37h4.5V12z" fill="#fff"/>
+                        </svg>
+                        <span>Яндекс</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <form id="register-form" class="auth-form" hidden>
+            <label>
+                Имя
+                <input type="text" id="register-first-name"
+                       autocomplete="given-name" placeholder="Твоё имя" required>
+            </label>
+
+            <label>
+                Фамилия
+                <input type="text" id="register-last-name"
+                       autocomplete="family-name" placeholder="Фамилия">
+            </label>
+
+            <label>
+                Email
+                <input type="email" id="register-email"
+                       autocomplete="email" placeholder="Твоя почта" required>
+            </label>
+
+            <label>
+                Пароль
+                <div class="auth-input-wrap">
+                    <input type="text" id="register-password"
+                           autocomplete="new-password"
+                           placeholder="Минимум 8 символов" minlength="8" required>
+                    <button type="button" class="auth-password-toggle"
+                            id="register-password-toggle"
+                            aria-label="Скрыть пароль" aria-pressed="true">
+                        <svg class="eye-open" viewBox="0 0 24 24">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <svg class="eye-closed" viewBox="0 0 24 24">
+                            <path d="m3 3 18 18"></path>
+                            <path d="M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8"></path>
+                            <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"></path>
+                        </svg>
+                    </button>
+                </div>
+            </label>
+
+            <label>
+                Повтори пароль
+                <div class="auth-input-wrap">
+                    <input type="text" id="register-password-repeat"
+                           autocomplete="new-password"
+                           placeholder="Повтори пароль" minlength="8" required>
+                    <button type="button" class="auth-password-toggle"
+                            id="register-password-repeat-toggle"
+                            aria-label="Скрыть пароль" aria-pressed="true">
+                        <svg class="eye-open" viewBox="0 0 24 24">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <svg class="eye-closed" viewBox="0 0 24 24">
+                            <path d="m3 3 18 18"></path>
+                            <path d="M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8"></path>
+                            <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8"></path>
+                        </svg>
+                    </button>
+                </div>
+            </label>
+
+            <button type="submit" class="primary-btn auth-submit">
+                Создать аккаунт <span>→</span>
+            </button>
+        </form>
+
+        <div class="auth-message" id="auth-message" role="status"></div>
+
+        <div class="auth-resend" id="auth-resend" hidden>
+            <button type="button" id="resend-verification">
+                Отправить письмо ещё раз
+            </button>
+        </div>
+
+        <div class="auth-switch">
+            <span id="auth-switch-text">Нет аккаунта?</span>
+            <button type="button" id="auth-switch-button">
+                Зарегистрируйся за 1 мин.
+            </button>
+        </div>
+    </div>
+
+    <div class="auth-footer-links">
+        <a href="https://t.me/teola_design" target="_blank"
+           rel="noopener noreferrer" class="auth-footer-link">
+            <span class="auth-footer-icon telegram-footer-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21.5 3.5 18.3 20c-.2 1.2-.9 1.5-1.8 1l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.3L5.5 13.6.6 12c-1.1-.3-1.1-1 .2-1.5L19.9 3c.9-.3 1.8.2 1.6.5Z"></path>
+                </svg>
+            </span>
+            <span>Telegram-канал</span>
+        </a>
+
+        <a href="https://t.me/GTogannisyan" target="_blank"
+           rel="noopener noreferrer" class="auth-footer-link">
+            <span class="auth-footer-icon support-footer-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h2v-7H5v-1a7 7 0 0 1 14 0v1h-3v7h2a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9Z"></path>
+                    <path d="M16 20c-1 1-2.3 1.5-4 1.5"></path>
+                </svg>
+            </span>
+            <span>Поддержка</span>
+        </a>
+    </div>
+</section>
+
+<div class="app-shell" hidden>
+
+  <aside class="sidebar">
+
+    <button class="brand" type="button" data-go="overview" aria-label="Вернуться на обзор">
+      <div class="brand-mark">T</div>
+      <div>
+        <div class="brand-name">TEOLA</div>
+        <div class="brand-sub">OUTREACH STUDIO</div>
+      </div>
+    </button>
+
+    <div class="brand-divider" aria-hidden="true"></div>
+
+    <div class="workspace-label">WORKSPACE</div>
+
+    <nav>
+      <button class="nav-item active" data-view="overview"><span>◫</span> Обзор</button>
+      <button class="nav-item" data-view="search"><span>⌕</span> Поиск клиентов</button>
+      <button class="nav-item" data-view="filters"><span>☷</span> Фильтры</button>
+      <button class="nav-item" data-view="messages"><span>✉</span> Сообщения</button>
+      <button class="nav-item" data-view="analytics">
+    <span>
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 19V5M4 19H21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M8 15L12 11L15 14L21 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </span>
+    Аналитика
+</button>
+    </nav>
+
+   <div class="sidebar-bottom">
+
+    <details class="workspace-menu">
+
+        <summary class="profile workspace-trigger">
+
+            <div class="workspace-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3L21 8L12 13L3 8L12 3Z"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                          stroke-linejoin="round"/>
+                    <path d="M3 12L12 17L21 12"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                          stroke-linejoin="round"/>
+                    <path d="M3 16L12 21L21 16"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                          stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <div class="workspace-info">
+                <b>Teola Studio</b>
+                <small>Рабочее пространство</small>
+            </div>
+
+            <span class="workspace-chevron">⌃</span>
+
+        </summary>
+
+      <div class="workspace-dropdown">
+
+    <a href="https://t.me/GTogannisyan"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="workspace-option">
+
+        <span>
+            <svg viewBox="0 0 24 24" fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 13V11a9 9 0 0 1 18 0v2"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"/>
+                <rect x="3" y="12" width="4" height="7"
+                      rx="1.5" stroke="currentColor"
+                      stroke-width="1.7"/>
+                <rect x="17" y="12" width="4" height="7"
+                      rx="1.5" stroke="currentColor"
+                      stroke-width="1.7"/>
+                <path d="M18 19v1a3 3 0 0 1-3 3h-2"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"/>
+            </svg>
+        </span>
+
+        Поддержка
+    </a>
+
+    <button type="button" class="workspace-option">
+        <span>▤</span>
+        Инструкция
+    </button>
+
+ <button type="button" class="workspace-option" id="about-button">
+    <span>ⓘ</span>
+     О веб-приложении
+</button>
+
+</div>
+
+    </details>
+
+</div>
+  </aside>
+
+  <main class="main">
+
+   <header class="topbar">
+    <div class="crumb">
+        WORKSPACE <span>/</span>
+        <b id="crumb-current">Обзор</b>
+    </div>
+
+    <div class="top-actions">
+        <details class="account-menu">
+            <summary class="account-trigger">
+                <span class="account-avatar">T</span>
+
+                <span class="account-info">
+                    <span class="account-name">Мой аккаунт</span>
+                </span>
+
+               <span class="account-plan">Без тарифа</span>
+
+                <span class="account-chevron">⌄</span>
+            </summary>
+
+
+<div class="account-dropdown">
+    <button type="button" class="account-option" id="profile-button">
+        <span>♙</span>
+        Профиль
+    </button>
+
+    <button type="button" class="account-option" id="account-settings-button">
+        <span>⚙</span>
+        Настройки аккаунта
+    </button>
+
+ <button type="button" class="account-option" id="subscription-button">
+    <span>♛</span>
+    Тариф и подписка
+</button>
+
+    <div class="account-divider"></div>
+
+    <button type="button" class="account-option logout-option" id="logout-button">
+        <span>↪</span>
+        Выйти из аккаунта
+    </button>
+</div>
+</details>
+</div>
+</header>
+
+    <!-- СТРАНИЦА ОБЗОРА -->
+    <section class="view active" id="view-overview">
+
+      <div class="hero">
+
+        <div>
+          <div class="eyebrow"><span></span> YOUR OUTREACH WORKSPACE</div>
+          <h1>Добро пожаловать<br>в <em>Teola Outreach.</em></h1>
+          <p>Меньше рутины. Больше времени на важное.</p>
+        </div>
+
+        <!-- ФИРМЕННАЯ ЭМБЛЕМА TEOLA -->
+        <div class="hero-orb" aria-hidden="true">
+
+          <div class="orb-halo"></div>
+
+          <div class="orb-ring ring-a"></div>
+          <div class="orb-ring ring-b"></div>
+
+          <svg class="orb-orbits"
+               viewBox="0 0 300 300"
+               xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+              <filter id="orbitGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <ellipse
+              class="orbit-line orbit-one"
+              cx="150" cy="150"
+              rx="112" ry="48"
+              transform="rotate(30 150 150)"
+            />
+
+            <ellipse
+              class="orbit-line orbit-two"
+              cx="150" cy="150"
+              rx="112" ry="48"
+              transform="rotate(-30 150 150)"
+            />
+
+            <ellipse
+              class="orbit-line orbit-three"
+              cx="150" cy="150"
+              rx="48" ry="112"
+            />
+
+            <ellipse
+              class="orbit-dash dash-one"
+              cx="150" cy="150"
+              rx="112" ry="48"
+              transform="rotate(30 150 150)"
+            />
+
+            <ellipse
+              class="orbit-dash dash-two"
+              cx="150" cy="150"
+              rx="112" ry="48"
+              transform="rotate(-30 150 150)"
+            />
+
+            <ellipse
+              class="orbit-dash dash-three"
+              cx="150" cy="150"
+              rx="48" ry="112"
+            />
+
+          </svg>
+
+          <div class="orb-core">
+            <span>T</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Обзор активности</h2>
+          <p>Здесь появятся реальные показатели после подключения источников.</p>
+        </div>
+        <span class="date-tag">ДЕМО-ДАННЫЕ</span>
+      </div>
+
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <div class="stat-head"><span>Найдено продавцов</span><b>⌕</b></div>
+          <strong>—</strong>
+          <small>Ожидает подключения источника</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-head"><span>Подготовлено сообщений</span><b>✉</b></div>
+          <strong>—</strong>
+          <small>Генерация ещё не подключена</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-head"><span>Получено ответов</span><b>↗</b></div>
+          <strong>—</strong>
+          <small>Появятся после запуска процесса</small>
+        </article>
+
+        <article class="stat-card accent-card">
+          <div class="stat-head"><span>Активные задачи</span><b>✳</b></div>
+          <strong>0</strong>
+          <small>Сейчас ничего не выполняется</small>
+        </article>
+
+      </div>
+
+      <div class="content-grid">
+
+        <article class="panel activity-panel">
+          <div class="panel-title">
+            <div>
+              <h3>Последняя активность</h3>
+              <p>События рабочего пространства</p>
+            </div>
+            <span class="live-tag">LIVE VIEW</span>
+          </div>
+
+          <div class="empty-state">
+            <div class="empty-icon">⌁</div>
+            <b>Пока здесь тихо</b>
+            <p>Когда подключим источники и запустим задачи, здесь появится история действий.</p>
+          </div>
+        </article>
+
+        <article class="panel quick-panel">
+          <div class="panel-title">
+            <div>
+              <h3>Быстрый старт</h3>
+              <p>Настрой будущий поиск</p>
+            </div>
+          </div>
+
+          <button class="quick-action" data-go="search">
+            <span class="qa-icon">⌕</span>
+            <span>
+              <b>Настроить поиск</b>
+              <small>Площадка и категория</small>
+            </span>
+            <span class="arrow">↗</span>
+          </button>
+
+          <button class="quick-action" data-go="filters">
+            <span class="qa-icon">☷</span>
+            <span>
+              <b>Задать фильтры</b>
+              <small>Критерии отбора</small>
+            </span>
+            <span class="arrow">↗</span>
+          </button>
+
+          <div class="notice">
+            <span>✦</span>
+            <p><b>Следующий шаг</b><br>Изучим продукт конкурента и выберем надёжные источники данных.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ПОИСК КЛИЕНТОВ -->
+    <section class="view" id="view-search">
+
+      <div class="page-heading">
+        <div class="eyebrow"><span></span> DISCOVERY</div>
+        <h1>Поиск <em>клиентов.</em></h1>
+        <p>Настрой параметры будущего поиска потенциальных клиентов.</p>
+      </div>
+
+      <div class="panel form-panel">
+
+        <div class="panel-title">
+          <div>
+            <h3>Параметры поиска</h3>
+            <p>Настройки сохраняются в текущей сессии сервера.</p>
+          </div>
+          <span class="step">01 / 03</span>
+        </div>
+
+        <label>
+          Маркетплейс
+          <select id="marketplace">
+            <option>Ozon</option>
+            <option>Wildberries</option>
+            <option>Avito</option>
+          </select>
+        </label>
+
+        <label>
+          Категория товаров
+          <select id="category">
+            <option>Бытовая техника</option>
+            <option>Одежда</option>
+            <option>Косметика</option>
+            <option>Мебель</option>
+            <option>Другое</option>
+          </select>
+        </label>
+
+        <label>
+          Целевое количество кандидатов
+          <div class="range-line">
+            <input id="target" type="range" min="1" max="200" value="30">
+            <output id="target-value">30</output>
+          </div>
+        </label>
+
+        <div class="form-note">
+          Пока это настройки прототипа. Поиск не запускается, пока мы не подключим разрешённый источник данных.
+        </div>
+
+        <button class="primary-btn" id="save-settings">
+          Сохранить настройки <span>→</span>
+        </button>
+
+        <div class="save-message" id="save-message"></div>
+
+      </div>
+    </section>
+
+    <!-- ФИЛЬТРЫ -->
+    <section class="view" id="view-filters">
+
+      <div class="page-heading">
+        <div class="eyebrow"><span></span> SMART FILTERS</div>
+        <h1>Точные <em>критерии.</em></h1>
+        <p>Выбери признаки, по которым Teola будет оценивать карточки товаров.</p>
+      </div>
+
+      <div class="panel form-panel">
+
+        <div class="panel-title">
+          <div>
+            <h3>Критерии отбора</h3>
+            <p>Включай нужные критерии и настраивай каждый ползунком.</p>
+          </div>
+          <span class="step">01 / 04</span>
+        </div>
+
+        <div class="check-list">
+
+ <!-- 01. Уровень дизайна -->
+<div class="panel">
+    <label class="check-row" style="border: 0; padding: 0;">
+        <input id="filter-visual-enabled" type="checkbox" checked>
+        <span>
+            <b style="display: flex; align-items: center; gap: 0; line-height: normal;">
+                <span class="filter-number">01</span>
+                Уровень дизайна
+            </b>
+            <small>ИИ оценивает дизайн и оформление изображений товара по шкале от 1 до 10.</small>
+        </span>
+    </label>
+
+    <div style="margin: 14px 0 0 27px;">
+        <div class="range-line">
+            <input id="filter-visual-max"
+                   type="range"
+                   min="0"
+                   max="10"
+                   step="1"
+                   value="5">
+
+            <output id="filter-visual-value">5</output>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 9px; color: #817b72; margin-top: 4px;">
+            <span>0 — очень слабая подача</span>
+            <span>10 — отличная</span>
+        </div>
+    </div>
+</div>
+      <!-- 02. Количество отзывов -->
+<div class="panel">
+    <label class="check-row" style="border: 0; padding: 0;">
+        <input id="filter-reviews-enabled" type="checkbox">
+        <span>
+            <b style="position: relative; top: -10px;">
+                <span class="filter-number">02</span>
+                Мало отзывов
+            </b>
+            <small>Учитывается количество отзывов на конкретный товар, а не на профиль продавца.</small>
+        </span>
+    </label>
+
+    <div style="margin: 14px 0 0 27px;">
+        <div class="range-line">
+            <input
+                id="filter-reviews-max"
+                type="range"
+                min="0"
+                max="10000"
+                step="1"
+                value="5000"
+            >
+            <output id="filter-reviews-value">5 000</output>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 9px; color: #817b72; margin-top: 4px;">
+            <span>0 отзывов</span>
+            <span>10 000 отзывов</span>
+        </div>
+    </div>
+</div>
+     <!-- 03. Количество фотографий -->
+<div class="panel">
+    <label class="check-row" style="border: 0; padding: 0;">
+        <input id="filter-photos-enabled" type="checkbox">
+        <span>
+            <b style="position: relative; top: -10px;">
+                <span class="filter-number">03</span>
+                Мало фотографий
+            </b>
+            <small>Учитывается количество фотографий в карточке конкретного товара.</small>
+        </span>
+    </label>
+
+    <div style="margin: 14px 0 0 27px;">
+        <div class="range-line">
+            <input
+                id="filter-photos-max"
+                type="range"
+                min="1"
+                max="20"
+                step="1"
+                value="10"
+            >
+            <output id="filter-photos-value">10</output>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 9px; color: #817b72; margin-top: 4px;">
+            <span>1 фотография</span>
+            <span>20 фотографий</span>
+        </div>
+    </div>
+</div>
+  <!-- 04. Рейтинг товара -->
+<div class="panel">
+    <label class="check-row" style="border: 0; padding: 0;">
+        <input id="filter-rating-enabled" type="checkbox">
+        <span>
+            <b style="position: relative; top: -10px;">
+                <span class="filter-number">04</span>
+                Рейтинг товара
+            </b>
+            <small>Рейтинг конкретного товара по пятизвёздочной шкале, не рейтинг продавца.</small>
+        </span>
+    </label>
+
+    <div style="margin: 14px 0 0 27px;">
+        <div class="range-line">
+            <input id="filter-rating-max" type="range" min="3" max="5" step="0.1" value="4.0">
+            <output id="filter-rating-value">4,0 ★</output>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 9px; color: #817b72; margin-top: 4px;">
+            <span>3,0</span>
+            <span>5,0</span>
+        </div>
+    </div>
+</div>
+
+        </div>
+
+                <button class="primary-btn" id="save-filters">
+          Сохранить изменения <span>→</span>
+        </button>
+
+        <div class="form-note">
+          Сейчас ползунки позволяют настроить параметры отбора. Автоматический анализ изображений и поиск по этим критериям подключим после интеграции источников данных.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- СООБЩЕНИЯ -->
+    <section class="view" id="view-messages">
+
+      <div class="page-heading">
+        <div class="eyebrow"><span></span> MESSAGE STUDIO</div>
+        <h1>Сообщения <em>с умом.</em></h1>
+        <p>Подготовка персональных обращений без массового спама.</p>
+      </div>
+
+      <div class="panel form-panel">
+
+        <div class="panel-title">
+          <div>
+            <h3>Черновик обращения</h3>
+            <p>Пример редактора — сообщение никуда не отправляется.</p>
+          </div>
+          <span class="step">DRAFT</span>
+        </div>
+
+        <label>
+          Текст сообщения
+          <textarea id="message" rows="6" style="font: inherit;"> Обратила внимание на вашу карточку товара. Есть несколько идей, как сделать подачу информации понятнее и визуально сильнее. Могу показать, что именно можно улучшить.</textarea>
+        </label>
+
+        <div class="form-note">
+          Перед отправкой проверяй правила площадки и получай согласие там, где это требуется. В этой версии отправка отключена.
+        </div>
+
+        <button class="primary-btn" id="copy-message">
+    Скопировать текст <span>→</span>
+</button>
+        <span class="save-message" id="copy-message-state"></span>
+
+      </div>
+    </section>
+
+    <!-- АНАЛИТИКА -->
+    <section class="view" id="view-analytics">
+
+      <div class="page-heading">
+        <div class="eyebrow"><span></span> PERFORMANCE</div>
+        <h1>Честная <em>аналитика.</em></h1>
+        <p>Будем считать только реальные события, а не нарисованные показатели.</p>
+      </div>
+
+      <div class="panel empty-analytics">
+        <div class="empty-icon">⌁</div>
+        <h3>Данных пока нет</h3>
+        <p>После интеграции источников здесь появятся найденные контакты, подготовленные обращения, ответы и конверсии.</p>
+      </div>
+
+    </section>
+
+      <!-- ТАРИФ И ПОДПИСКА -->
+<section class="view" id="view-subscription">
+
+    <div class="page-heading">
+        <div class="eyebrow"><span></span> TEOLA OUTREACH</div>
+        <h1>Тариф и <em>подписка</em></h1>
+        <p>Выбери подходящий тариф для своей работы.</p>
+    </div>
+
+    <div class="panel subscription-current">
+        <div>
+            <div class="subscription-label">ТЕКУЩАЯ ПОДПИСКА</div>
+            <h2>Нет активного тарифа</h2>
+            <p>Выбери один из тарифов ниже, чтобы начать пользоваться подпиской.</p>
+        </div>
+        <div class="subscription-status">Не подключена</div>
+    </div>
+
+    <div class="section-heading subscription-heading">
+        <div>
+            <h2>Выбери свой тариф</h2>
+            <p>Подписка действует один месяц. Дневной лимит обновляется каждый день.</p>
+        </div>
+    </div>
+
+    <div class="subscription-grid">
+
+        <article class="subscription-card">
+            <div class="subscription-card-top">
+                <span class="subscription-name">BASIC</span>
+                <span class="subscription-level">Для начала</span>
+            </div>
+            <div class="subscription-price"><strong>399 ₽</strong><span>/ месяц</span></div>
+            <div class="subscription-limit"><strong>50</strong><span>сообщений в день</span></div>
+            <div class="subscription-divider"></div>
+            <p class="subscription-includes">В тариф входит:</p>
+            <ul class="subscription-features">
+                <li>Поиск потенциальных клиентов</li>
+                <li>Настройка фильтров поиска</li>
+                <li>Подготовка сообщений клиентам</li>
+                <li>До 50 сообщений в день</li>
+            </ul>
+            <button class="subscription-button" type="button" data-plan="basic">
+    Выбрать
+</button>
+        </article>
+
+        <article class="subscription-card subscription-card-featured">
+            <div class="subscription-recommend">ОПТИМАЛЬНЫЙ ВЫБОР</div>
+            <div class="subscription-card-top">
+                <span class="subscription-name">STANDARD</span>
+                <span class="subscription-level">Для активной работы</span>
+            </div>
+            <div class="subscription-price"><strong>849 ₽</strong><span>/ месяц</span></div>
+            <div class="subscription-limit"><strong>100</strong><span>сообщений в день</span></div>
+            <div class="subscription-divider"></div>
+            <p class="subscription-includes">В тариф входит:</p>
+            <ul class="subscription-features">
+                <li>Поиск потенциальных клиентов</li>
+                <li>Настройка фильтров поиска</li>
+                <li>Подготовка сообщений клиентам</li>
+                <li>До 100 сообщений в день</li>
+            </ul>
+            <button class="subscription-button subscription-button-featured"
+        type="button" data-plan="standard">
+    Выбрать
+</button>
+        </article>
+
+        <article class="subscription-card">
+            <div class="subscription-card-top">
+                <span class="subscription-name">PRO</span>
+                <span class="subscription-level">Для больших объёмов</span>
+            </div>
+            <div class="subscription-price"><strong>1 490 ₽</strong><span>/ месяц</span></div>
+            <div class="subscription-limit"><strong>200</strong><span>сообщений в день</span></div>
+            <div class="subscription-divider"></div>
+            <p class="subscription-includes">В тариф входит:</p>
+            <ul class="subscription-features">
+                <li>Поиск потенциальных клиентов</li>
+                <li>Настройка фильтров поиска</li>
+                <li>Подготовка сообщений клиентам</li>
+                <li>До 200 сообщений в день</li>
+            </ul>
+          <button class="subscription-button"
+        type="button" data-plan="pro">
+    Выбрать
+</button>
+
+        </article>
+
+    </div>
+
+    <div class="subscription-note">
+        <span>ⓘ</span>
+        <p>
+            Неиспользованные сообщения не переносятся на следующий день.
+            Оплата производится за календарный месяц.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- ЭКРАН ОПЛАТЫ -->
+<section class="view" id="view-payment">
+
+    <div class="page-heading">
+        <div class="eyebrow"><span></span> TEOLA OUTREACH</div>
+        <h1>Оформление <em>подписки.</em></h1>
+        <p>Оплати подписку, чтобы отправить заявку на подключение тарифа.</p>
+    </div>
+
+    <div class="panel payment-panel">
+
+        <button type="button" class="secondary-btn"
+                id="payment-back-button">
+            ⟵ Вернуться к тарифам
+        </button>
+
+        <div class="payment-plan-info">
+            <div class="subscription-label">ВЫБРАННЫЙ ТАРИФ</div>
+            <h2 id="payment-plan-name">Standard</h2>
+            <div class="subscription-price">
+                <strong id="payment-plan-price">849 ₽</strong>
+                <span>/ месяц</span>
+            </div>
+            <p id="payment-plan-limit">100 сообщений в день</p>
+        </div>
+
+        <div class="subscription-divider"></div>
+
+        <div class="payment-method">
+            <div class="subscription-label">СПОСОБ ОПЛАТЫ</div>
+
+            <div class="payment-method-card">
+                <strong>Система быстрых платежей</strong>
+
+                <span class="sbp-badge">
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Faster_Payment_System_Russia_logo.svg"
+                        alt="СБП"
+                    >
+                </span>
+            </div>
+
+            <div class="payment-message" id="payment-message"
+                 role="status"></div>
+        </div>
+
+        <button type="button" class="primary-btn"
+                id="create-payment-request-button">
+            Создать заявку и перейти к оплате <span>→</span>
+        </button>
+
+        <div id="payment-instructions" hidden>
+
+            <div class="subscription-divider"></div>
+
+            <div class="subscription-label">ОПЛАТА ПО СБП</div>
+
+            <h3>Переведи указанную сумму</h3>
+
+            <p>
+                Открой приложение своего банка, выбери оплату через СБП
+                и выполни перевод по QR-коду.
+            </p>
+
+            <div class="payment-qr-placeholder">
+    <img
+        src="/static/teola-telegram-qr-transparent.png"
+        alt="QR-код Telegram-канала Teola Design"
+        style="display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; border-radius: 12px;"
+    >
+</div>
+
+            <div class="payment-amount">
+                <span>К оплате</span>
+                <strong id="payment-amount">849 ₽</strong>
+            </div>
+
+            <button type="button" class="primary-btn"
+                    id="payment-paid-button">
+                Я оплатил <span>→</span>
+            </button>
+
+            <div class="payment-status" id="payment-status"
+                 role="status">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- КОНЕЦ ЭКРАНА ОПЛАТЫ -->
+
+
+    <!-- ПРОФИЛЬ -->
+    <section class="view" id="view-profile">
+        <div class="page-heading">
+            <div class="eyebrow"><span></span> ACCOUNT</div>
+            <h1>Мой <em>профиль.</em></h1>
+            <p>Информация и управление личными данными аккаунта.</p>
+        </div>
+
+        <div class="profile-layout">
+
+            <div class="panel profile-card">
+                <div class="profile-main">
+                    <div class="profile-avatar" id="profile-avatar">T</div>
+
+                    <div class="profile-main-info">
+                        <h2 id="profile-display-name">Имя Фамилия</h2>
+                        <p id="profile-email">—</p>
+                        <span id="profile-email-status" class="profile-status">
+                            Проверка почты
+                        </span>
+                    </div>
+                </div>
+
+                <div class="profile-divider"></div>
+
+                <div class="profile-detail">
+                    <span>Дата регистрации</span>
+                    <strong id="profile-created-at">—</strong>
+                </div>
+            </div>
+
+            <div class="panel profile-card">
+                <div class="panel-title">
+                    <div>
+                        <h3>Личные данные</h3>
+                        <p>Измени информацию своего аккаунта.</p>
+                    </div>
+                </div>
+
+                <form id="profile-form">
+                    <label class="profile-field">
+                        Имя
+                        <input type="text" id="profile-first-name"
+                               maxlength="100" required>
+                    </label>
+
+                    <label class="profile-field">
+                        Фамилия
+                        <input type="text" id="profile-last-name"
+                               maxlength="100">
+                    </label>
+
+                    <button type="submit" class="primary-btn"
+                            id="profile-save-button">
+                        Сохранить изменения <span>→</span>
+                    </button>
+
+                    <div class="save-message" id="profile-save-message"
+                         role="status"></div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+    <!-- КОНЕЦ ПРОФИЛЯ -->
+
+    <!-- НАСТРОЙКИ АККАУНТА -->
+    <section class="view" id="view-settings">
+
+        <div class="page-heading">
+            <div class="eyebrow"><span></span> SETTINGS</div>
+            <h1>Настройки <em>аккаунта.</em></h1>
+            <p>Управление паролем и безопасностью аккаунта.</p>
+        </div>
+
+        <div class="settings-layout">
+
+            <div class="panel settings-card">
+                <div class="panel-title">
+                    <div>
+                        <h3>Смена пароля</h3>
+                        <p>Обнови пароль для входа в аккаунт.</p>
+                    </div>
+                </div>
+
+                <form id="password-change-form">
+
+                    <label class="profile-field">
+                        Текущий пароль
+                        <input type="password" id="current-password"
+                               placeholder="Введи текущий пароль" required>
+                    </label>
+
+                    <label class="profile-field">
+                        Новый пароль
+                        <input type="password" id="new-password"
+                               placeholder="Введи новый пароль"
+                               minlength="8" required>
+                    </label>
+
+                    <label class="profile-field">
+                        Повтори пароль
+                        <input type="password" id="confirm-new-password"
+                               placeholder="Повтори новый пароль"
+                               minlength="8" required>
+                    </label>
+
+                    <button type="submit" class="primary-btn">
+                        Изменить пароль <span>→</span>
+                    </button>
+
+                    <div class="save-message" id="password-change-message"
+                         role="status"></div>
+
+                </form>
+            </div>
+
+            <div class="panel settings-card">
+                <div class="panel-title">
+                    <div>
+                        <h3>Активные сеансы</h3>
+                        <p>Устройства, на которых выполнен вход в аккаунт.</p>
+                    </div>
+                </div>
+
+                <div id="active-sessions-list">
+                    <p>Информация о сеансах пока не загружена.</p>
+                </div>
+
+                <button type="button" class="secondary-btn"
+                        id="logout-all-sessions-button">
+                    Выйти на всех устройствах
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- КОНЕЦ НАСТРОЕК АККАУНТА -->
+
+    <footer>
+
+
+<span>TEOLA OUTREACH <i>©</i> <span id="current-year"></span></span>
+<span>CRAFTED FOR FOCUS <b>✦</b></span>
+</footer>
+  </main>
+</div>
+
+<!-- ===== TEOLA: ИНСТРУКЦИЯ ===== -->
+
+<div class="instruction-overlay" id="instruction-overlay">
+    <div class="instruction-window">
+
+        <div class="instruction-header">
+            <div>
+                <span class="instruction-eyebrow">TEOLA OUTREACH</span>
+                <h2>Инструкция</h2>
+                <p>Краткое руководство по работе с приложением</p>
+            </div>
+
+            <button type="button" class="instruction-close" id="instruction-close">
+                ×
+            </button>
+        </div>
+
+        <div class="instruction-list">
+
+            <details class="instruction-item">
+                <summary>
+                    <span class="instruction-number">01</span>
+                    <span>Поиск клиентов</span>
+                    <span class="instruction-arrow">⌄</span>
+                </summary>
+                <div class="instruction-content">
+                    <p>В этом разделе можно настроить поиск потенциальных клиентов.</p>
+                    <ul>
+                        <li>Выбери маркетплейс.</li>
+                        <li>Укажи подходящую категорию товаров.</li>
+                        <li>Настрой желаемое количество кандидатов.</li>
+                        <li>Нажми «Сохранить настройки».</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="instruction-item">
+                <summary>
+                    <span class="instruction-number">02</span>
+                    <span>Настройка фильтров</span>
+                    <span class="instruction-arrow">⌄</span>
+                </summary>
+                <div class="instruction-content">
+                    <p>Фильтры помогают выбирать продавцов по нужным параметрам.</p>
+                    <ul>
+                        <li>Включи подходящие критерии.</li>
+                        <li>Настрой значения с помощью ползунков.</li>
+                        <li>Используй нужные ограничения для отбора продавцов.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="instruction-item">
+                <summary>
+                    <span class="instruction-number">03</span>
+                    <span>Работа с сообщениями</span>
+                    <span class="instruction-arrow">⌄</span>
+                </summary>
+                <div class="instruction-content">
+                    <p>В этом разделе можно подготовить текст для обращения к продавцу.</p>
+                    <ul>
+                        <li>Проверь текст сообщения.</li>
+                        <li>При необходимости отредактируй его.</li>
+                        <li>Нажми «Скопировать текст».</li>
+                        <li>Вставь сообщение в нужный чат с продавцом.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="instruction-item">
+                <summary>
+                    <span class="instruction-number">04</span>
+                    <span>Аналитика</span>
+                    <span class="instruction-arrow">⌄</span>
+                </summary>
+                <div class="instruction-content">
+                    <p>В этом разделе будут собираться результаты работы с клиентами.</p>
+                    <ul>
+                        <li>Отслеживай количество отправленных сообщений.</li>
+                        <li>Смотри количество ответов и заинтересованных продавцов.</li>
+                        <li>Анализируй результаты и эффективность рассылок.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="instruction-item">
+                <summary>
+                    <span class="instruction-number">05</span>
+                    <span>Аккаунт и настройки</span>
+                    <span class="instruction-arrow">⌄</span>
+                </summary>
+                <div class="instruction-content">
+                    <p>Здесь находятся основные настройки твоего аккаунта.</p>
+                    <ul>
+<li>Открой меню своего профиля.</li>
+<li>Перейди в раздел «Настройки аккаунта».</li>
+<li>Управляй паролем и безопасностью аккаунта.</li>
+<li>Чтобы завершить работу, воспользуйся кнопкой выхода.</li>
+                    </ul>
+                </div>
+            </details>
+
+        </div>
+    </div>
+</div>
+
+<!-- ===== КОНЕЦ ИНСТРУКЦИИ ===== -->
+
+<!-- ===== TEOLA: О ПРИЛОЖЕНИИ ===== -->
+
+<div class="about-overlay" id="about-overlay">
+    <div class="about-window">
+
+        <div class="about-header">
+            <div>
+                <span class="about-eyebrow">TEOLA STUDIO</span>
+                <h2>О веб-приложении</h2>
+            </div>
+
+            <button type="button" class="about-close" id="about-close">
+                ×
+            </button>
+        </div>
+
+        <div class="about-intro">
+            <div class="about-logo">T</div>
+            <h3>TEOLA</h3>
+            <p>
+                TEOLA — бренд, объединяющий графический дизайн,
+                технологии и создание цифровых продуктов.
+            </p>
+        </div>
+
+        <div class="about-directions">
+
+            <div class="about-card">
+                <span>01</span>
+                <h3>Teola Design</h3>
+                <p>
+                    Направление графического дизайна, оформления
+                    карточек маркетплейсов и создания AI-визуалов.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <span>02</span>
+                <h3>Teola Outreach</h3>
+                <p>
+                    Веб-приложение для поиска потенциальных клиентов,
+                    настройки фильтров и подготовки персональных обращений.
+                </p>
+            </div>
+
+        </div>
+
+       <div class="about-socials">
+    <span class="about-eyebrow">TEOLA В TELEGRAM</span>
+
+    <a href="https://t.me/teola_design"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <span class="telegram-icon">
+            <svg viewBox="0 0 24 24" fill="white">
+                <path d="M21.9 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6 1.1 12c-1.1-.3-1.1-1 .2-1.5L20.5 3c.9-.3 1.7.2 1.4 1.2Z"/>
+            </svg>
+        </span>
+
+        <span>@teola_design</span>
+        <span>↗</span>
+    </a>
+</div>
+
+        <div class="about-footer">
+            TEOLA STUDIO © 2026
+        </div>
+
+    </div>
+</div>
+
+<!-- ===== КОНЕЦ О TEOLA ===== -->
+
+<script src="/static/app.js?v=12"></script>
+</body>
+</html>
+

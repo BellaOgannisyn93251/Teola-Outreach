@@ -1,0 +1,4165 @@
+:root {
+    --bg: #090909;
+    --panel: #11110f;
+    --panel2: #171612;
+    --line: rgba(226, 170, 91, .13);
+    --gold: #d99a43;
+    --gold2: #f0bd70;
+    --muted: #89857d;
+    --text: #f5f0e8;
+    --orange: #b96b2c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.ambient {
+    position: fixed;
+    pointer-events: none;
+    filter: blur(100px);
+    opacity: .13;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.ambient-one {
+    width: 360px;
+    height: 360px;
+    background: #a45c19;
+    top: -180px;
+    right: 15%;
+}
+
+.ambient-two {
+    width: 300px;
+    height: 300px;
+    background: #79501e;
+    bottom: -180px;
+    left: 20%;
+}
+
+.app-shell {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 248px;
+    border-right: 1px solid var(--line);
+    padding: 28px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(10, 10, 9, .86);
+    backdrop-filter: blur(18px);
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 5;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 9px 42px;
+}
+
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(224, 165, 82, .5);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font: 800 23px Manrope;
+    color: var(--gold2);
+    box-shadow: 0 0 28px #c07b2822;
+}
+
+.brand-mark span {
+    color: #fff;
+}
+
+.orb-core span {
+    color: #090909;
+}
+
+.brand-name {
+    font: 800 14px Manrope;
+    letter-spacing: 3px;
+}
+
+.brand-sub {
+    font-size: 8px;
+    letter-spacing: 2.2px;
+    color: var(--gold);
+    margin-top: 3px;
+}
+
+.workspace-label,
+.crumb,
+.eyebrow,
+.date-tag,
+.step {
+    transform: translateY(2px);
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    color: #777168;
+    font-weight: 700;
+}
+
+.workspace-label {
+    padding: 0 12px 13px;
+    margin-top: 22px;
+}
+nav {
+    display: grid;
+    gap: 6px;
+    margin-top: 15px;
+}
+
+.nav-item {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #9d988f;
+    text-align: left;
+    padding: 12px;
+    border-radius: 10px;
+    font: 500 13px 'DM Sans';
+    cursor: pointer;
+    transition: .25s;
+}
+
+.nav-item span {
+    display: inline-block;
+    width: 26px;
+    color: #b98a4c;
+    font-size: 17px;
+    vertical-align: -1px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: linear-gradient(100deg, #d99a4318, #d99a4305);
+    border-color: #d99a4328;
+    color: #f5dfbf;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.system-card {
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #17140f, #10100f);
+}
+
+.system-top {
+    font-size: 11px;
+    color: #e6d6bd;
+}
+
+.pulse {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #d99a43;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 10px #d99a43;
+}
+
+.system-card p {
+    font-size: 10px;
+    color: #777168;
+    margin: 7px 0 0 14px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 5px 0;
+}
+
+.avatar,
+.top-avatar {
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #e2ad61, #6f3c17);
+    color: #1a1108;
+    font-weight: 800;
+}
+
+.profile b {
+    font-size: 11px;
+    display: block;
+}
+
+.profile small {
+    font-size: 9px;
+    color: #827c72;
+}
+
+.dots {
+    margin-left: auto;
+    color: #857b6c;
+}
+
+.main {
+    margin-left: 248px;
+    width: calc(100% - 248px);
+    padding: 0 48px;
+    max-width: 1600px;
+}
+
+.topbar {
+    height: 85px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.crumb span {
+    color: #b78a50;
+    padding: 0 9px;
+}
+
+.crumb b {
+    color: #ddd3c4;
+    font-weight: 500;
+    letter-spacing: .4px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.prototype-pill {
+    font-size: 8px;
+    letter-spacing: 1.4px;
+    border: 1px solid #d99a4338;
+    border-radius: 30px;
+    padding: 7px 10px;
+    color: #d5b17b;
+}
+
+.prototype-pill i {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: #d99a43;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: 1px;
+}
+
+.icon-btn {
+    background: none;
+    border: 0;
+    color: #a79b89;
+    font-size: 18px;
+}
+
+.top-avatar {
+    width: 29px;
+    height: 29px;
+    font-size: 12px;
+}
+
+.view {
+    display: none;
+    padding: 38px 0 20px;
+    animation: fadeUp .45s ease;
+}
+
+.view.active {
+    display: block;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    padding: 16px 28px 24px 4px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.eyebrow span {
+    width: 19px;
+    height: 1px;
+    background: var(--gold);
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    font: 700 clamp(34px, 4vw, 53px)/1.12 Manrope;
+    letter-spacing: -2px;
+    margin: 17px 0 12px;
+}
+
+h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, #f2d5a7, #c98a39 60%, #f3c783);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero > div > p,
+.page-heading > p {
+    color: #8e887f;
+    font-size: 13px;
+}
+
+.orb-core {
+    position: relative;
+    z-index: 3;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    transform: none;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(
+        circle at 34% 27%,
+        #ffcf91 0%,
+        #ff9b43 23%,
+        #f36b1c 53%,
+        #b83e0b 82%,
+        #702407 100%
+    );
+    border: 1px solid rgba(255, 205, 145, .82);
+    box-shadow:
+        0 0 16px rgba(255, 119, 35, .95),
+        0 0 38px rgba(255, 101, 19, .72),
+        0 0 76px rgba(235, 78, 8, .42),
+        inset 0 2px 9px rgba(255, 230, 190, .58),
+        inset 0 -9px 18px rgba(107, 31, 3, .42);
+    font: 800 35px/1 Manrope;
+    color: #090909;
+}
+
+.orb-core {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    transform: rotate(45deg);
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #d9a052, #5c3414);
+    box-shadow: 0 0 70px #c080333d;
+    font: 800 35px Manrope;
+    color: #17100a;
+}
+
+.orb-ring {
+    position: absolute;
+    border: 1px solid #d99a4333;
+    border-radius: 50%;
+    inset: 5px;
+    animation: spin 22s linear infinite;
+}
+
+.orb-orbits {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.ring-b {
+    inset: 23px;
+    border-style: dashed;
+    animation-direction: reverse;
+    animation-duration: 30s;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin: 12px 0 15px;
+}
+
+.section-heading h2 {
+    font: 600 17px Manrope;
+    margin: 0 0 6px;
+}
+
+.section-heading p,
+.panel-title p {
+    font-size: 11px;
+    color: #827c73;
+    margin: 0;
+}
+
+.date-tag,
+.step {
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    padding: 7px 10px;
+    color: #b99868;
+    font-size: 8px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.stat-card,
+.panel {
+    border: 1px solid var(--line);
+    background: linear-gradient(145deg, #151410, #10100f);
+    border-radius: 15px;
+}
+
+.stat-card {
+    padding: 17px;
+    min-height: 128px;
+    transition: .25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #d99a4355;
+}
+
+.stat-head {
+    display: flex;
+    justify-content: space-between;
+    color: #a49b8e;
+    font-size: 10px;
+}
+
+.stat-head b {
+    color: var(--gold);
+    font-size: 17px;
+}
+
+.stat-card strong {
+    font: 700 27px Manrope;
+    display: block;
+    margin: 14px 0 5px;
+    color: #e7c18b;
+}
+
+.stat-card small {
+    font-size: 9px;
+    color: #777168;
+}
+
+.accent-card {
+    background: linear-gradient(140deg, #24190d, #14110d);
+    border-color: #b879303f;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 14px;
+    margin-top: 15px;
+}
+
+.panel {
+    padding: 20px;
+}
+
+.panel-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.panel-title h3 {
+    font: 600 14px Manrope;
+    margin: 0 0 5px;
+}
+
+.live-tag {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+    color: #c89b5c;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 30px 12px 23px;
+}
+
+.empty-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #d99a4333;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 22px;
+    margin: 0 auto 12px;
+    background: #d99a4309;
+}
+
+.empty-state b {
+    font-size: 12px;
+}
+
+.empty-state p,
+.empty-analytics p {
+    font-size: 10px;
+    color: #7e786f;
+    max-width: 300px;
+    line-height: 1.6;
+    margin: 7px auto 0;
+}
+
+.quick-panel {
+    padding-bottom: 13px;
+}
+
+.quick-action {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 11px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #ffffff0c;
+    padding: 13px 0;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.qa-icon {
+    width: 33px;
+    height: 33px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 16px;
+}
+
+.quick-action b {
+    font-size: 11px;
+    display: block;
+}
+
+.quick-action small {
+    font-size: 9px;
+    color: #817b72;
+}
+
+.arrow {
+    margin-left: auto;
+    color: #b58a50;
+}
+
+.notice {
+    display: flex;
+    gap: 10px;
+    background: #d99a430b;
+    border: 1px solid #d99a4320;
+    border-radius: 10px;
+    padding: 11px;
+    margin-top: 14px;
+    color: var(--gold);
+}
+
+.notice p {
+    font-size: 9px;
+    line-height: 1.55;
+    color: #9b9386;
+    margin: 0;
+}
+
+.notice b {
+    color: #e5c18c;
+}
+
+.page-heading {
+    padding: 10px 0 24px;
+}
+
+.page-heading h1 {
+    margin-top: 14px;
+}
+
+.form-panel {
+    max-width: 760px;
+    padding: 25px;
+}
+
+.form-panel > .panel-title {
+    margin-bottom: 24px;
+}
+
+.form-panel label {
+    display: block;
+    font-size: 11px;
+    color: #bdb3a4;
+    margin: 18px 0;
+}
+
+.form-panel select,
+.form-panel textarea {
+    display: block;
+    width: 100%;
+    margin-top: 9px;
+    background: #0b0b0a;
+    border: 1px solid #d99a4328;
+    border-radius: 9px;
+    padding: 12px;
+    color: #eee3d2;
+    font: 12px 'DM Sans';
+    outline: none;
+}
+
+.form-panel select:focus,
+.form-panel textarea:focus {
+    border-color: #d99a4380;
+}
+
+.range-line {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.range-line input {
+    flex: 1;
+    accent-color: #d99a43;
+}
+
+.range-line output {
+    color: #e9bd7c;
+    font-weight: 700;
+}
+
+.form-note {
+    font-size: 10px;
+    line-height: 1.6;
+    color: #a38c69;
+    background: #d99a430c;
+    border: 1px solid #d99a4322;
+    border-radius: 9px;
+    padding: 12px;
+    margin: 20px 0;
+}
+
+.primary-btn,
+.secondary-btn {
+    border: 0;
+    border-radius: 9px;
+    padding: 12px 17px;
+    font: 600 11px 'DM Sans';
+    cursor: pointer;
+    transition: .2s;
+}
+
+.primary-btn {
+    background: linear-gradient(100deg, #dba04c, #a96527);
+    color: #1a1007;
+    box-shadow: 0 7px 22px #b9793022;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.primary-btn span,
+.secondary-btn span {
+    margin-left: 18px;
+}
+
+.secondary-btn {
+    background: #d99a4315;
+    border: 1px solid #d99a4340;
+    color: #e7c18b;
+}
+
+.save-message {
+    font-size: 10px;
+    color: #d5ad70;
+    margin-left: 12px;
+}
+
+.check-list {
+    display: grid;
+    gap: 5px;
+}
+
+.check-row {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border: 1px solid #ffffff0d;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.check-row input {
+    accent-color: #d99a43;
+    width: 15px;
+    height: 15px;
+}
+
+.check-row b {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    line-height: 30px;
+    position: relative;
+    top: -10px;
+    color: #e7dfd3;
+    font-size: 20px;
+    font-weight: 600;
+}
+.check-row small {
+    display: block;
+    color: #817b72;
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+.empty-analytics {
+    max-width: 760px;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-analytics h3 {
+    font: 600 15px Manrope;
+    margin-bottom: 7px;
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+    padding: 18px 0 25px;
+    display: flex;
+    justify-content: space-between;
+    color: #645e55;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+footer i {
+    font-style: normal;
+    color: #b38a53;
+}
+
+footer b {
+    color: var(--gold);
+}
+
+/* Кнопка логотипа */
+
+/* Кнопка логотипа */
+.sidebar button.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 0 9px 42px;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.sidebar button.brand:hover,
+.sidebar button.brand:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.sidebar button.brand:focus-visible {
+    outline: 1px solid rgba(224, 165, 82, 0.6);
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+/* Teola — горизонтальная линия-разделитель */
+
+.brand-divider {
+    display: block;
+    width: calc(100% - 18px);
+
+    height: 1px;
+    flex: 0 0 1px;
+
+    margin: -25px 9px 37px;
+
+    background: var(--line);
+
+    pointer-events: none;
+}
+
+/* Адаптация под разные экраны */
+
+@media (max-width: 1050px) {
+    .main {
+        padding: 0 28px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-orb {
+        margin-right: 2%;
+    }
+}
+
+@media (max-width: 760px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        padding: 0 4px 35px;
+    }
+
+    .brand > div:last-child,
+    .workspace-label,
+    .nav-item:not(.active) {
+        font-size: 0;
+    }
+
+    .brand-mark {
+        width: 42px;
+    }
+
+    .nav-item {
+        padding: 12px 9px;
+        text-align: center;
+        font-size: 0;
+    }
+
+    .nav-item span {
+        font-size: 18px;
+        width: auto;
+    }
+
+    .nav-item.active {
+        font-size: 0;
+    }
+
+    .system-card,
+    .profile {
+        display: none;
+    }
+
+    .main {
+        margin-left: 65px;
+        width: calc(100% - 65px);
+        padding: 0 17px;
+    }
+
+    .topbar {
+        height: 62px;
+    }
+
+    .hero {
+        min-height: 190px;
+        padding-right: 0;
+    }
+
+    .hero-orb {
+        width: 90px;
+        height: 90px;
+        margin: 0;
+    }
+
+    .orb-core {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        font-size: 22px;
+    }
+
+    .orb-ring {
+        inset: 0;
+    }
+
+    .ring-b {
+        inset: 10px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 13px;
+        min-height: 120px;
+    }
+
+    .stat-card strong {
+        font-size: 23px;
+    }
+
+    .section-heading {
+        align-items: start;
+        gap: 10px;
+    }
+
+    .section-heading p {
+        max-width: 220px;
+        line-height: 1.5;
+    }
+
+    .form-panel {
+        padding: 17px;
+    }
+
+    .prototype-pill {
+        display: none;
+    }
+
+    footer {
+        font-size: 7px;
+    }
+}
+
+
+/* ===== TEOLA — ЕДИНАЯ КОМПОЗИЦИЯ ЭМБЛЕМЫ ===== */
+
+/* Вся эмблема находится справа */
+.hero-orb {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    flex: 0 0 190px;
+    margin-left: auto;
+    margin-right: 10%;
+    display: block;
+    overflow: visible;
+}
+
+/* Мягкое свечение за эмблемой */
+.orb-halo {
+    position: absolute;
+    inset: 20px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 112, 31, 0.22) 0%,
+        rgba(255, 112, 31, 0.09) 45%,
+        transparent 75%
+    );
+    z-index: 0;
+}
+
+/* Внешние окружности */
+.orb-ring {
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(217, 154, 67, 0.25);
+    border-radius: 50%;
+    animation: none;
+    z-index: 1;
+}
+
+.ring-b {
+    inset: 16px;
+    border-style: solid;
+    border-color: rgba(217, 154, 67, 0.18);
+    animation: none;
+}
+
+/* Три орбиты — общий центр, компактный размер */
+.orb-orbits {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.orbit-line {
+    fill: none;
+    stroke: rgba(238, 157, 75, 0.8);
+    stroke-width: 1.4;
+    filter: none;
+    animation: none;
+}
+
+.orbit-dash {
+    display: none;
+}
+
+/* Центральная оранжевая сфера */
+.orb-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100px;
+    height: 100px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(
+        circle at 34% 27%,
+        #ffd09a 0%,
+        #ff9b43 25%,
+        #f36b1c 58%,
+        #a83b0b 100%
+    );
+    border: 1px solid rgba(255, 205, 145, 0.85);
+    box-shadow:
+        0 0 18px rgba(255, 119, 35, 0.85),
+        0 0 42px rgba(255, 101, 19, 0.48),
+        inset 0 3px 9px rgba(255, 230, 190, 0.5),
+        inset 0 -8px 16px rgba(107, 31, 3, 0.35);
+    font: 800 35px/1 Manrope;
+    color: #090909;
+    z-index: 4;
+}
+
+/* Буква T — ровная, чёрная, по центру */
+.orb-core span {
+    color: #090909;
+    transform: none;
+}
+
+/* Расстояние между двумя внешними окружностями */
+.hero-orb .orb-ring.ring-a {
+    inset: 0px;
+}
+
+.hero-orb .orb-ring.ring-b {
+    inset: 15px;
+}
+
+
+/* ===== TEOLA: ДВИЖЕНИЕ СВЕТА ПО ОРБИТАМ ===== */
+
+.orbit-dash {
+    display: block;
+    fill: none;
+    stroke: #ffd09a;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-dasharray: 28 520;
+    filter:
+        drop-shadow(0 0 3px #ff9a42)
+        drop-shadow(0 0 7px rgba(255, 119, 35, 0.9));
+    opacity: 0.95;
+}
+
+/* Плавное движение светового блика */
+@keyframes orbit-light {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: -548;
+    }
+}
+
+/* Первая орбита */
+.dash-one {
+    animation: orbit-light 5.5s linear infinite;
+}
+
+/* Вторая орбита */
+.dash-two {
+    animation: orbit-light 6.5s linear infinite;
+}
+
+/* Третья орбита */
+.dash-three {
+    animation: orbit-light 7.5s linear infinite;
+}
+
+
+/* ===== СВЕТОВЫЕ ИМПУЛЬСЫ НА ОРБИТАХ ===== */
+
+.orbit-dash {
+    display: block;
+    fill: none;
+    stroke: #ffd09a;
+    stroke-width: 3;
+    stroke-linecap: butt;
+    stroke-dasharray: 36 520;
+    stroke-dashoffset: 0;
+    filter:
+        drop-shadow(0 0 3px #ff9a42)
+        drop-shadow(0 0 7px rgba(255, 119, 35, 0.9));
+}
+
+.dash-one {
+    animation: orbit-light 5.5s linear infinite;
+}
+
+.dash-two {
+    animation: orbit-light 6.5s linear infinite;
+}
+
+.dash-three {
+    animation: orbit-light 7.5s linear infinite;
+}
+
+@keyframes orbit-light {
+    to {
+        stroke-dashoffset: -548;
+    }
+}
+
+/* Шрифт только для кнопки «Сохранить настройки» */
+#save-settings {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Анимация сообщения о сохранении */
+
+#save-message {
+    display: block;
+    margin: 0 0 0 12px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-5px);
+
+    transition:
+        max-height .25s ease,
+        margin-top .25s ease,
+        opacity .25s ease,
+        transform .25s ease;
+}
+
+#save-message.is-visible {
+    max-height: 60px;
+    margin-top: 10px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.filter-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-right: 12px;
+    border-radius: 6px;
+    background: #211c16;
+    border: 1px solid #72512d;
+    color: #d9a45e;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+    transform: none;
+}
+
+/* Шрифт и размер кнопки «Скопировать текст» */
+#copy-message {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ===== ACCOUNT MENU ===== */
+
+.account-menu {
+    position: relative;
+}
+
+.account-trigger {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 7px 12px;
+    background: transparent;
+    border: 1px solid rgba(217, 154, 67, .22);
+    border-radius: 10px;
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+    transition: .2s ease;
+}
+
+.account-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.account-trigger:hover {
+    background: rgba(217, 154, 67, .07);
+    border-color: rgba(217, 154, 67, .5);
+}
+
+.account-avatar {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(240, 189, 112, .7);
+    border-radius: 50%;
+    color: var(--gold2);
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.account-name {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.account-plan {
+    padding: 4px 8px;
+    border: 1px solid rgba(217, 154, 67, .3);
+    border-radius: 20px;
+    background: rgba(217, 154, 67, .09);
+    color: var(--gold2);
+    font-size: 9px;
+    letter-spacing: .5px;
+}
+
+.account-chevron {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* ===== COMPACT SIDE ACCOUNT MENU ===== */
+
+.account-menu {
+    position: relative;
+    z-index: 100;
+}
+
+.account-menu[open] {
+    z-index: 200;
+}
+
+/* Общая панель меню */
+
+.account-dropdown {
+    display: none;
+    position: absolute;
+
+    /* Открытие слева от кнопки */
+    top: 50%;
+    right: calc(100% + 10px);
+    transform: translateY(-50%);
+
+    /* Компактные размеры */
+    width: 460px;
+    height: 50px;
+    box-sizing: border-box;
+
+    /* Четыре одинаковых блока в один ряд */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0;
+
+    padding: 4px;
+
+    background: #141310;
+    border: 1px solid rgba(217, 154, 67, .3);
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .4);
+
+    z-index: 200;
+}
+
+/* Показ меню при нажатии на стрелку */
+
+.account-menu[open] .account-dropdown {
+    display: grid;
+}
+
+/* Четыре пункта меню */
+
+.account-dropdown .account-option {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+
+    padding: 4px 6px;
+    gap: 6px;
+
+    background: transparent;
+    border: 0;
+    border-right: 1px solid rgba(217, 154, 67, .17);
+    border-radius: 5px;
+
+    color: var(--text);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+/* Убираем разделитель после последнего пункта */
+
+.account-dropdown .logout-option {
+    border-right: 0;
+    color: #c98b7d;
+}
+
+/* Иконки */
+
+.account-dropdown .account-option span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 15px;
+    width: 15px;
+
+    color: var(--gold);
+    font-size: 14px;
+}
+
+/* Иконка выхода */
+
+.account-dropdown .logout-option span {
+    color: #c98b7d;
+}
+
+/* Подсветка при наведении */
+
+.account-dropdown .account-option:hover {
+    background: rgba(217, 154, 67, .09);
+}
+
+/* Убираем старый горизонтальный разделитель */
+
+.account-dropdown .account-divider {
+    display: none;
+}
+
+/* ===== TEOLA STUDIO WORKSPACE MENU ===== */
+
+.workspace-menu {
+    position: relative;
+    display: block;
+    width: 100%;
+    z-index: 100;
+}
+
+.workspace-trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+    list-style: none;
+}
+
+.workspace-trigger::-webkit-details-marker {
+    display: none;
+}
+
+.workspace-trigger::marker {
+    content: "";
+}
+
+/* Иконка рабочего пространства */
+
+.workspace-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(217, 154, 67, .4);
+    border-radius: 9px;
+    background: rgba(217, 154, 67, .08);
+    color: var(--gold2);
+}
+
+.workspace-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Название рабочего пространства */
+
+.workspace-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.workspace-info b {
+    color: var(--text);
+    font-size: 12px;
+}
+
+.workspace-info small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* Стрелка */
+
+.workspace-chevron {
+    margin-left: auto;
+    color: var(--gold);
+    font-size: 17px;
+    transition: transform .2s ease;
+}
+
+.workspace-menu[open] .workspace-chevron {
+    transform: rotate(180deg);
+}
+
+/* Выпадающее меню — открывается ВВЕРХ */
+
+.workspace-dropdown {
+    display: none;
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 10px);
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 6px;
+    background: #141310;
+    border: 1px solid rgba(217, 154, 67, .3);
+    border-radius: 10px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .4);
+    z-index: 200;
+}
+
+.workspace-menu[open] .workspace-dropdown {
+    display: block;
+}
+
+/* Пункты меню */
+
+.workspace-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 11px 10px;
+
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.workspace-option:hover {
+    background: rgba(217, 154, 67, .09);
+}
+
+.workspace-option span {
+    width: 18px;
+    color: var(--gold);
+    font-size: 15px;
+    text-align: center;
+    flex-shrink: 0;
+}
+/* ===== SIDEBAR TYPOGRAPHY ===== */
+
+/* Заголовок WORKSPACE */
+
+.workspace-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+/* Названия вкладок */
+
+.sidebar .nav-item {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+}
+
+/* Иконки вкладок */
+
+.sidebar .nav-item span {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* Активная вкладка */
+
+.sidebar .nav-item.active {
+    font-weight: 700;
+}
+
+/* Выравнивание иконки аналитики */
+
+.nav-item[data-view="analytics"] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-item[data-view="analytics"] > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+}
+
+.nav-item[data-view="analytics"] svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+}
+
+/* Немного поднимаем список вкладок */
+
+.sidebar nav {
+    transform: translateY(-8px);
+}
+
+.workspace-option {
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+/* ===== TEOLA: ОКНО ИНСТРУКЦИИ ===== */
+
+.instruction-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, .76);
+    backdrop-filter: blur(7px);
+}
+
+.instruction-overlay.is-visible {
+    display: flex;
+}
+
+.instruction-window {
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 28px;
+
+    background: #11110f;
+    border: 1px solid rgba(217, 154, 67, .3);
+    border-radius: 16px;
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .6);
+}
+
+.instruction-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding-bottom: 22px;
+    margin-bottom: 18px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.instruction-eyebrow {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.instruction-header h2 {
+    margin: 10px 0 6px;
+    font: 700 25px Manrope;
+    color: var(--text);
+}
+
+.instruction-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.instruction-close {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    background: #d99a4310;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+
+    color: #d8b27e;
+    font-size: 23px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.instruction-close:hover {
+    background: #d99a4325;
+}
+
+.instruction-list {
+    display: grid;
+    gap: 9px;
+}
+
+.instruction-item {
+    background: #171612;
+    border: 1px solid rgba(217, 154, 67, .15);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.instruction-item[open] {
+    border-color: rgba(217, 154, 67, .4);
+}
+
+.instruction-item summary {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 16px;
+
+    color: #eee3d2;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.instruction-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.instruction-number {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.instruction-arrow {
+    margin-left: auto;
+    color: var(--gold);
+    font-size: 17px;
+    transition: transform .2s;
+}
+
+.instruction-item[open] .instruction-arrow {
+    transform: rotate(180deg);
+}
+
+.instruction-content {
+    padding: 0 16px 16px 43px;
+
+    color: #a49b8e;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.instruction-content p {
+    margin: 0 0 9px;
+    color: #d2c4b1;
+}
+
+.instruction-content ul {
+    margin: 0;
+    padding-left: 17px;
+}
+
+.instruction-content li {
+    padding: 2px 0;
+}
+
+@media (max-width: 600px) {
+    .instruction-overlay {
+        padding: 10px;
+    }
+
+    .instruction-window {
+        padding: 20px 16px;
+        max-height: 90vh;
+    }
+
+    .instruction-header h2 {
+        font-size: 22px;
+    }
+}
+
+
+/* ===== TEOLA: О ВЕБ-ПРИЛОЖЕНИИ ===== */
+
+.about-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, .76);
+    backdrop-filter: blur(7px);
+}
+
+.about-overlay.is-visible {
+    display: flex;
+}
+
+.about-window {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 28px;
+
+    background:
+        radial-gradient(circle at 50% 35%, rgba(185, 107, 44, .09), transparent 55%),
+        #11110f;
+
+    border: 1px solid rgba(217, 154, 67, .3);
+    border-radius: 16px;
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .6);
+}
+
+/* Верхняя часть */
+
+.about-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.about-eyebrow {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.about-header h2 {
+    margin: 10px 0 0;
+    font: 700 25px Manrope;
+    color: var(--text);
+}
+
+.about-close {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    background: #d99a4310;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+
+    color: #d8b27e;
+    font-size: 23px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.about-close:hover {
+    background: #d99a4325;
+}
+
+/* Знакомство с брендом */
+
+.about-intro {
+    text-align: center;
+    padding: 10px 15px 28px;
+}
+
+.about-logo {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 13px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(224, 165, 82, .5);
+    border-radius: 17px;
+
+    background: linear-gradient(145deg, #24190d, #11100e);
+    box-shadow: 0 0 30px rgba(192, 123, 40, .12);
+
+    color: var(--gold2);
+    font: 800 32px Manrope;
+}
+
+.about-intro h3 {
+    margin: 0 0 10px;
+    font: 800 19px Manrope;
+    letter-spacing: 5px;
+    color: var(--text);
+}
+
+.about-intro p {
+    max-width: 420px;
+    margin: 0 auto;
+
+    color: #a49b8e;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Направления TEOLA */
+
+.about-directions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.about-card {
+    padding: 19px;
+
+    background: linear-gradient(145deg, #191713, #12110f);
+    border: 1px solid rgba(217, 154, 67, .17);
+    border-radius: 12px;
+
+    transition: .25s;
+}
+
+.about-card:hover {
+    border-color: rgba(217, 154, 67, .45);
+    transform: translateY(-2px);
+}
+
+.about-card > span {
+    display: block;
+    margin-bottom: 17px;
+
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.about-card h3 {
+    margin: 0 0 9px;
+    color: #f0d7b2;
+    font: 700 15px Manrope;
+}
+
+.about-card p {
+    margin: 0;
+    color: #91897e;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+/* Telegram */
+
+.about-socials {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-top: 20px;
+    padding: 16px 18px;
+
+    background: rgba(217, 154, 67, .06);
+    border: 1px solid rgba(217, 154, 67, .17);
+    border-radius: 11px;
+}
+
+.about-socials > span {
+    flex-shrink: 0;
+}
+
+.about-socials a {
+    color: #e7c18b;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.about-socials a:hover {
+    color: #ffd49a;
+}
+
+.about-socials a span {
+    margin-left: 5px;
+}
+
+/* Нижняя подпись */
+
+.about-footer {
+    margin-top: 22px;
+    padding-top: 15px;
+
+    border-top: 1px solid var(--line);
+
+    color: #645e55;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 600px) {
+    .about-overlay {
+        padding: 10px;
+    }
+
+    .about-window {
+        padding: 20px 16px;
+        max-height: 90vh;
+    }
+
+    .about-header h2 {
+        font-size: 22px;
+    }
+
+    .about-directions {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        padding: 16px;
+    }
+
+    .about-socials {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* Компактная ссылка на Telegram */
+
+.about-socials {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 0;
+    padding: 16px 22px;
+}
+
+.about-socials > .about-eyebrow {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.about-socials a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: auto;
+    font-size: 14px;
+}
+
+.telegram-icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px;
+    border-radius: 10px;
+    background: #229ED9;
+    box-shadow: none;
+}
+
+.telegram-icon svg {
+    display: block;
+    width: 20px !important;
+    height: 20px !important;
+    flex: none;
+}
+
+/* ===== TEOLA AUTHENTICATION ===== */
+
+[hidden] {
+    display: none !important;
+}
+
+.auth-screen {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 38px;
+    background: linear-gradient(145deg, #171510, #10100f);
+    border: 1px solid rgba(217, 154, 67, .25);
+    border-radius: 18px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .5);
+}
+
+.auth-logo {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 13px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(224, 165, 82, .5);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #24190d, #11100e);
+    color: var(--gold2);
+    font: 800 30px Manrope;
+    box-shadow: 0 0 30px rgba(192, 123, 40, .12);
+}
+
+.auth-brand {
+    text-align: center;
+    font: 800 17px Manrope;
+    letter-spacing: 5px;
+}
+
+.auth-subtitle {
+    margin-top: 5px;
+    text-align: center;
+    color: var(--gold);
+    font-size: 8px;
+    letter-spacing: 2.5px;
+}
+
+.auth-heading {
+    margin: 32px 0 22px;
+    text-align: center;
+}
+
+.auth-heading h1 {
+    margin: 0 0 9px;
+    font: 700 25px Manrope;
+    letter-spacing: -.5px;
+    color: var(--text);
+}
+
+.auth-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.auth-form label {
+    display: block;
+    margin: 16px 0;
+    color: #bdb3a4;
+    font-size: 11px;
+}
+
+.auth-form input {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px 14px;
+    background: #0b0b0a;
+    border: 1px solid rgba(217, 154, 67, .25);
+    border-radius: 9px;
+    color: var(--text);
+    font: 12px 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color .2s;
+}
+
+.auth-form input:focus {
+    border-color: rgba(217, 154, 67, .8);
+}
+
+.auth-form input::placeholder {
+    color: #625c53;
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    font-size: 12px;
+}
+
+.auth-submit:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.auth-message {
+    display: none;
+    margin-top: 18px;
+    padding: 12px;
+    border: 1px solid rgba(217, 154, 67, .2);
+    border-radius: 9px;
+    background: rgba(217, 154, 67, .07);
+    color: #e7c18b;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.auth-message.is-visible {
+    display: block;
+}
+
+.auth-message.is-error {
+    border-color: rgba(190, 95, 75, .35);
+    background: rgba(190, 95, 75, .08);
+    color: #e0a092;
+}
+
+.auth-resend {
+    margin-top: 13px;
+    text-align: center;
+}
+
+.auth-resend button,
+.auth-switch button {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--gold2);
+    font: 600 11px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+
+.auth-resend button:hover,
+.auth-switch button:hover {
+    color: #ffdaa0;
+}
+
+.auth-switch {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 11px;
+    transform: translateY(-0px);
+}
+
+@media (max-width: 480px) {
+    .auth-screen {
+        padding: 14px;
+    }
+
+    .auth-card {
+        padding: 28px 21px;
+    }
+}
+
+.auth-submit {
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: .2px;
+}
+
+/* ===== TEOLA: ПРОФИЛЬ ===== */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.profile-card {
+    padding: 26px;
+    min-width: 0;
+}
+
+.profile-main {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: linear-gradient(
+        135deg,
+        rgba(217, 154, 67, 0.22),
+        rgba(217, 154, 67, 0.06)
+    );
+    border: 1px solid rgba(217, 154, 67, 0.35);
+    color: var(--gold, #d99a43);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.profile-main-info {
+    min-width: 0;
+}
+
+.profile-main-info h2 {
+    margin: 0 0 7px;
+    color: var(--text, #f5f0e8);
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.profile-main-info p {
+    margin: 0 0 10px;
+    color: var(--muted, #89857d);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.profile-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(217, 154, 67, 0.10);
+    color: var(--gold, #d99a43);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.profile-status.is-verified {
+    color: #83c99a;
+    background: rgba(83, 180, 113, 0.10);
+}
+
+.profile-status.is-unverified {
+    color: #e2ad65;
+    background: rgba(217, 154, 67, 0.10);
+}
+
+.profile-divider {
+    height: 1px;
+    margin: 25px 0 19px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.profile-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.profile-detail span {
+    color: var(--muted, #89857d);
+    font-size: 12px;
+}
+
+.profile-detail strong {
+    color: var(--text, #f5f0e8);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 19px;
+    color: var(--muted, #89857d);
+    font-size: 12px;
+}
+
+.profile-field input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 45px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 9px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--text, #f5f0e8);
+    font: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.profile-field input:focus {
+    border-color: var(--gold, #d99a43);
+    background: rgba(217, 154, 67, 0.045);
+}
+
+.profile-card .primary-btn {
+    margin-top: 5px;
+}
+
+.profile-card .save-message {
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.profile-card .save-message.is-success {
+    color: #83c99a;
+}
+
+.profile-card .save-message.is-error {
+    color: #e58b83;
+}
+
+@media (max-width: 850px) {
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-card {
+        padding: 19px;
+    }
+
+    .profile-main {
+        gap: 13px;
+    }
+
+    .profile-avatar {
+        width: 54px;
+        height: 54px;
+        font-size: 22px;
+    }
+}
+
+/* ===== КОНЕЦ ОФОРМЛЕНИЯ ПРОФИЛЯ ===== */
+/* Убираем нижнюю линию меню аккаунта */
+.account-dropdown {
+    border-bottom: none !important;
+}
+
+.account-dropdown::after {
+    display: none !important;
+    content: none !important;
+}
+
+#profile-save-button {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.1px;
+}
+
+#profile-save-button span {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+}
+
+/* Шрифт кнопки смены пароля */
+#password-change-form button.primary-btn,
+#password-change-form button.primary-btn span {
+    font-family: 'Manrope', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.1px !important;
+}
+
+#password-change-form {
+    margin-top: 20px;
+}
+
+#view-settings .settings-card:nth-child(2) {
+    margin-top: 24px !important;
+}
+
+#active-sessions-list {
+    margin-top: 16px;
+}
+
+#logout-all-sessions-button {
+    font-family: 'Manrope', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.1px !important;
+}
+
+
+/* ===== TEOLA: ТАРИФЫ И ПОДПИСКА ===== */
+
+.subscription-current {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 26px 28px;
+    margin-bottom: 36px;
+}
+
+.subscription-label {
+    color: #b89a65;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.subscription-current h2 {
+    margin: 0 0 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.subscription-current p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.subscription-status {
+    padding: 9px 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 30px;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.subscription-heading {
+    margin-bottom: 22px;
+}
+
+.subscription-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+
+.subscription-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 440px;
+    padding: 28px 24px 24px;
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.045),
+        rgba(255,255,255,0.012)
+    );
+}
+
+.subscription-card-featured {
+    border: 1px solid rgba(201,169,112,0.65);
+    background: linear-gradient(
+        145deg,
+        rgba(201,169,112,0.10),
+        rgba(255,255,255,0.015)
+    );
+    box-shadow: 0 0 28px rgba(201,169,112,0.07);
+}
+
+.subscription-recommend {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: #c5a36d;
+    color: #17130e;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+}
+
+.subscription-card-top {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 25px;
+}
+
+.subscription-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.subscription-level {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.subscription-price {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-bottom: 22px;
+}
+
+.subscription-price strong {
+    font-family: 'Manrope', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.subscription-price span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.subscription-limit {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin-bottom: 23px;
+}
+
+.subscription-limit strong {
+    color: #c5a36d;
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.subscription-limit span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.subscription-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.09);
+    margin-bottom: 20px;
+}
+
+.subscription-includes {
+    margin: 0 0 14px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.subscription-features {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 0;
+    margin: 0 0 25px;
+    list-style: none;
+}
+
+.subscription-features li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.subscription-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #c5a36d;
+    font-weight: 800;
+}
+
+.subscription-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    width: 100%;
+    min-height: 44px;
+    margin-top: auto;
+transform: translateY(0px);
+
+    border: 1px solid rgba(229, 138, 53, 0.35);
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.04);
+    color: #d6d6d6;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.subscription-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        105deg,
+        #c96b22,
+        #f09a45,
+        #e58a35
+    );
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.subscription-button:hover::before {
+    transform: scaleX(1);
+}
+
+.subscription-button:hover {
+    color: #fff;
+    border-color: #e58a35;
+    box-shadow:
+        0 5px 22px rgba(229, 138, 53, 0.22),
+        inset 0 0 12px rgba(255,255,255,0.08);
+    transform: translateY(-2px);
+}
+
+.subscription-button:active {
+    transform: translateY(0) scale(0.985);
+    box-shadow: 0 2px 10px rgba(229, 138, 53, 0.15);
+}
+
+.subscription-button-featured {
+    border-color: rgba(201,169,112,0.45);
+    background-color: rgba(201,169,112,0.13);
+    color: #c5a36d;
+}
+.subscription-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 17px 20px;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.025);
+}
+
+.subscription-note > span {
+    color: #c5a36d;
+    font-size: 16px;
+}
+
+.subscription-note p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* АДАПТИВНОСТЬ */
+
+@media (max-width: 900px) {
+    .subscription-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .subscription-card {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .subscription-current {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    .subscription-price strong {
+        font-size: 27px;
+    }
+
+    .subscription-card {
+        padding: 25px 20px 20px;
+    }
+}
+
+/* ===== АНИМАЦИЯ КАРТОЧЕК ТАРИФОВ ===== */
+
+.subscription-card {
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.subscription-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+
+
+/* ===== TEOLA: ЭКРАН ОПЛАТЫ ===== */
+
+/* Основной экран */
+#view-payment {
+    padding-bottom: 35px;
+}
+
+#view-payment [hidden] {
+    display: none !important;
+}
+
+/* Заголовок */
+#view-payment .page-heading {
+    padding-bottom: 20px;
+}
+
+#view-payment .page-heading h1 {
+    font-family: 'Manrope', sans-serif;
+}
+
+/* Основная панель */
+#view-payment .payment-panel {
+    width: 100%;
+    max-width: 760px;
+    padding: 28px;
+    border: 1px solid rgba(217, 154, 67, .2);
+    border-radius: 16px;
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            rgba(185, 107, 44, .08),
+            transparent 38%
+        ),
+        linear-gradient(145deg, #151410, #10100f);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
+}
+
+/* Кнопка возврата */
+#payment-back-button {
+    min-height: 45px;
+    padding: 12px 19px;
+    border-radius: 9px;
+}
+
+/* Информация о тарифе */
+#view-payment .payment-plan-info {
+    margin-top: 25px;
+}
+
+#payment-plan-name {
+    color: #FFFFFF;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+}
+#payment-plan-price {
+    color: var(--gold2);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+}
+
+#payment-plan-limit {
+    color: var(--muted);
+}
+
+/* Способ оплаты */
+#view-payment .payment-method {
+    margin-top: 32px;
+    padding-top: 14px;
+}
+
+#view-payment .payment-method-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 16px;
+    border: 1px solid rgba(217, 154, 67, .2);
+    border-radius: 10px;
+    background: rgba(217, 154, 67, .045);
+}
+
+/* Информация о сумме */
+#view-payment .payment-amount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+#view-payment .payment-amount strong {
+    color: var(--gold2);
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+/* Инструкция по оплате */
+#payment-instructions {
+    margin-top: 22px;
+    padding: 22px;
+    border: 1px solid rgba(217, 154, 67, .2);
+    border-radius: 13px;
+    background: rgba(217, 154, 67, .045);
+    color: #d8cbb9;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#payment-instructions h3 {
+    color: #f0d7b2;
+}
+
+/* QR-код */
+#view-payment .payment-qr-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 190px;
+    min-height: 190px;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 14px;
+    border: 1px dashed rgba(217, 154, 67, .4);
+    border-radius: 18px;
+    background: rgba(0, 0, 0, .2);
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+}
+
+#view-payment .payment-qr-placeholder-inner {
+    text-align: center;
+}
+
+#view-payment .payment-qr-placeholder-inner span {
+    display: block;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--gold2);
+}
+
+#view-payment .payment-qr-placeholder-inner p {
+    margin-top: 8px;
+}
+
+/* Сообщения */
+#view-payment .payment-message,
+#view-payment .payment-status {
+    margin-top: 16px;
+    padding: 13px 15px;
+    border: 1px solid rgba(217, 154, 67, .22);
+    border-radius: 9px;
+    background: rgba(217, 154, 67, .07);
+    color: #e7c18b;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* Кнопки экрана оплаты */
+#create-payment-request-button,
+#payment-paid-button {
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 10px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    text-align: center;
+
+    cursor: pointer;
+    transition: .25s ease;
+
+    border: 1px solid rgba(229, 138, 53, .4);
+    background: linear-gradient(105deg, #c96b22, #e58a35);
+    color: #17100a;
+    box-shadow: 0 5px 18px rgba(229, 138, 53, .12);
+}
+
+/* Кнопка возврата к тарифам */
+#payment-back-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 100%;
+    min-height: 54px;
+
+    margin: 0 auto 22px;
+    padding: 15px 22px;
+
+    border: 1px solid rgba(229, 138, 53, .45);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, .04);
+    color: #e7c18b;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        color .4s ease,
+        border-color .4s ease,
+        box-shadow .4s ease,
+        transform .4s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Та же анимация заливки, что у тарифных кнопок */
+#payment-back-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        105deg,
+        #c96b22,
+        #f09a45,
+        #e58a35
+    );
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+
+#payment-back-button:hover::before {
+    transform: scaleX(1);
+}
+
+#payment-back-button:hover {
+    color: #fff;
+    border-color: #e58a35;
+
+    box-shadow:
+        0 5px 22px rgba(229, 138, 53, .22),
+        inset 0 0 12px rgba(255, 255, 255, .08);
+
+    transform: translateY(-2px);
+}
+
+#payment-back-button:active {
+    transform: translateY(0) scale(.985);
+    box-shadow: 0 2px 10px rgba(229, 138, 53, .15);
+}
+
+/* Остальные кнопки */
+#create-payment-request-button:hover,
+#payment-paid-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+#create-payment-request-button:active,
+#payment-paid-button:active {
+    transform: scale(.985);
+}
+
+
+#payment-back-button {
+    border: 1px solid rgba(217, 154, 67, .3);
+    background: rgba(217, 154, 67, .06);
+    color: #e7c18b;
+}
+
+#create-payment-request-button,
+#payment-paid-button {
+    border: 1px solid rgba(229, 138, 53, .4);
+    background: linear-gradient(105deg, #c96b22, #e58a35);
+    color: #17100a;
+    box-shadow: 0 5px 18px rgba(229, 138, 53, .12);
+}
+
+#payment-back-button:hover,
+#create-payment-request-button:hover,
+#payment-paid-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+#payment-back-button:active,
+#create-payment-request-button:active,
+#payment-paid-button:active {
+    transform: scale(.985);
+}
+
+#create-payment-request-button:disabled,
+#payment-paid-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Адаптация для телефона */
+@media (max-width: 600px) {
+    #view-payment {
+        padding-top: 25px;
+    }
+
+    #view-payment .payment-panel {
+        padding: 19px 16px;
+        border-radius: 13px;
+    }
+
+    #payment-instructions {
+        padding: 17px 14px;
+    }
+
+        #view-payment .payment-qr-placeholder {
+        width: 230px;
+        min-height: 250px;
+        border-radius: 16px;
+    }
+
+    #view-payment .payment-amount strong {
+        font-size: 21px;
+    }
+
+    #payment-back-button,
+    #create-payment-request-button,
+    #payment-paid-button {
+        width: 100%;
+    }
+}
+
+/* ===== КОНЕЦ ОФОРМЛЕНИЯ ЭКРАНА ОПЛАТЫ ===== */
+
+#create-payment-request-button {
+    margin-top: 18px;
+}
+
+
+/* Кнопка возврата к тарифам */
+#payment-back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    word-spacing: 3px;
+
+    min-height: 54px;
+    padding: 14px 22px;
+}
+
+/* Надпись «Выбранный тариф» */
+#view-payment .subscription-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    color: #e7c18b;
+    text-transform: uppercase;
+}
+
+/* Равные отступы вокруг разделителя на экране оплаты */
+#view-payment #payment-plan-limit {
+    margin-bottom: 0;
+}
+
+#view-payment .subscription-divider {
+    margin: 20px 0;
+}
+
+#view-payment .payment-method {
+    margin-top: 0;
+}
+
+/* Выравнивание заголовка способа оплаты */
+#view-payment .payment-method .subscription-label {
+    padding-left: 16px;
+}
+
+/* Плашка с логотипом СБП */
+#view-payment .sbp-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 6px 10px;
+    min-width: 88px;
+    min-height: 44px;
+    background: #fff;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 9px;
+}
+
+#view-payment .sbp-badge img {
+    display: block;
+    width: 68px;
+    height: auto;
+    max-height: 35px;
+    object-fit: contain;
+}
+
+/* ===== ДОРАБОТКА ОТСТУПОВ И ЦВЕТА ===== */
+
+/* Название способа оплаты — белым, как основной текст цены 399 */
+#view-payment .payment-method .subscription-label {
+    color: var(--text);
+    padding-left: 8px;
+}
+
+/* Одинаковые отступы сверху и снизу у названия и цены тарифа */
+.subscription-card {
+    padding-top: 28px;
+}
+
+.subscription-price {
+    margin-bottom: 28px;
+}
+
+/* Полоска между лимитом сообщений и списком возможностей */
+.subscription-limit {
+    margin-bottom: 26px;
+}
+
+.subscription-divider {
+    margin-bottom: 26px;
+}
+
+/* Разделитель на экране оплаты */
+#view-payment #payment-plan-limit {
+    margin-bottom: 0 !important;
+}
+
+#view-payment .subscription-divider {
+    margin-top: 28px !important;
+    margin-bottom: 28px !important;
+}
+
+#view-payment .payment-method {
+    margin-top: 0 !important;
+}
+
+/* Равные отступы вокруг названия выбранного тарифа */
+#view-payment .payment-plan-info .subscription-label {
+    margin-bottom: 12px !important;
+}
+
+#view-payment #payment-plan-name {
+    display: block;
+    margin: 0 0 12px !important;
+    line-height: 1.4;
+}
+
+#view-payment .payment-plan-info .subscription-price {
+    margin-top: 0 !important;
+}
+
+/* Убираем рамку и фон у основного сообщения */
+#view-payment .payment-message {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #e7c18b;
+}
+
+/* Выравнивание сообщения о заявке */
+#view-payment .payment-message {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-left: 0;
+    padding-left: 8px;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+/* Белый цвет заголовка инструкции по оплате */
+#view-payment #payment-instructions h3 {
+    color: #ffffff !important;
+}
+
+/* Белый цвет заголовка инструкции по оплате */
+#payment-instructions h3 {
+    color: #ffffff !important;
+}
+
+.payment-amount span {
+    font-size: 16px !important;
+}
+.payment-amount {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+
+.payment-amount span {
+    display: block;
+    text-align: left;
+}
+
+#view-filters #save-filters {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 28px !important;
+    margin-bottom: 22px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    font: 700 16px 'DM Sans', sans-serif;
+}
+
+#view-filters #save-filters span {
+    margin-left: 12px;
+}
+
+/* =========================================
+   TEOLA — обновлённый экран авторизации
+   ========================================= */
+
+.auth-screen:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    min-height: 100vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    box-sizing: border-box;
+}
+
+.auth-subtitle {
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.auth-heading {
+    margin-top: 25px;
+}
+
+.auth-heading p {
+    margin-top: 9px;
+}
+
+.auth-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 56px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    border: 1px solid rgba(212, 151, 70, 0.22);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.035);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.auth-input-wrap:focus-within {
+    border-color: rgba(231, 160, 76, 0.75);
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.auth-field-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    color: #c99a5b;
+}
+
+.auth-field-icon svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.auth-input-wrap input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    height: 54px;
+    padding: 0 12px 0 0;
+    border: none !important;
+    outline: none;
+    background: transparent !important;
+    color: #fff;
+    font-size: 14px;
+    box-shadow: none !important;
+}
+
+.auth-input-wrap input::placeholder {
+    color: rgba(255, 255, 255, 0.43);
+}
+
+.auth-password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 45px;
+    height: 42px;
+    margin-right: 6px;
+    padding: 0;
+    border: 1px solid rgba(212, 151, 70, 0.2);
+    border-radius: 7px;
+    background: rgba(212, 151, 70, 0.08);
+    color: #d6ad75;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.auth-password-toggle:hover {
+    background: rgba(212, 151, 70, 0.17);
+    color: #f0c58c;
+}
+
+.auth-password-toggle svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.auth-password-toggle .eye-closed {
+    display: none;
+}
+
+.auth-password-toggle.is-visible .eye-open {
+    display: none;
+}
+
+.auth-password-toggle.is-visible .eye-closed {
+    display: block;
+}
+
+.auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 3px 0 22px;
+}
+
+.remember-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.remember-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.remember-switch {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 19px;
+    border-radius: 20px;
+    background: #555;
+    transition: background 0.25s ease;
+    align-self: center;
+    top: -4px;
+}
+
+.remember-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.25s ease;
+}
+
+.remember-option input:checked + .remember-switch {
+    background: #39c96b;
+}
+
+.remember-option input:checked + .remember-switch::after {
+    transform: translateX(15px);
+}
+
+.remember-option input:focus-visible + .remember-switch {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.forgot-password-button {
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: #dca45f;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.forgot-password-button:hover {
+    color: #ffffff;
+}
+
+.auth-submit {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.auth-submit span {
+    display: inline-block;
+    margin-left: 9px;
+    font-size: 21px;
+    line-height: 1;
+    vertical-align: -2px;
+}
+
+.auth-switch {
+    margin-top: 20px;
+}
+
+.auth-switch button {
+    font-weight: 600;
+}
+
+.auth-footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 430px;
+}
+
+.auth-footer-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex: 1;
+    min-height: 48px;
+    padding: 9px 12px;
+    box-sizing: border-box;
+    border: 1px solid rgba(212, 151, 70, 0.2);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.035);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 12px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.auth-footer-link:hover {
+    border-color: rgba(212, 151, 70, 0.55);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.auth-footer-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-footer-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.telegram-footer-icon {
+    color: #65b9e8;
+}
+
+.telegram-footer-icon svg {
+    fill: currentColor;
+    stroke: none;
+}
+
+.support-footer-icon {
+    color: #dca45f;
+}
+
+@media (max-width: 480px) {
+    .auth-screen:not([hidden]) {
+        justify-content: center;
+        gap: 18px;
+        padding: 28px 16px;
+    }
+
+    .auth-card {
+        max-width: 100%;
+    }
+
+    .auth-options {
+        gap: 8px;
+    }
+
+    .remember-option {
+        font-size: 11px;
+    }
+
+    .forgot-password-button {
+        font-size: 11px;
+    }
+
+    .auth-footer-links {
+        gap: 9px;
+    }
+
+    .auth-footer-link {
+        gap: 7px;
+        padding: 9px 7px;
+        font-size: 11px;
+    }
+}
+
+/* TEOLA — финальная настройка пропорций авторизации */
+
+.auth-screen:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 100vh;
+    padding: 24px 20px;
+    box-sizing: border-box;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 42px 30px !important;
+    box-sizing: border-box;
+}
+
+.auth-subtitle {
+    font-size: 14px;
+}
+
+.auth-heading {
+    margin-top: 20px;
+}
+
+.auth-heading p {
+    margin-top: 7px;
+}
+
+.auth-input-wrap {
+    min-height: 54px;
+    margin-bottom: 12px;
+}
+
+.auth-input-wrap input {
+    height: 52px;
+}
+
+.auth-password-toggle {
+    height: 40px;
+}
+
+.auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 2px;
+    margin-bottom: 17px;
+}
+
+.remember-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.remember-switch {
+    flex-shrink: 0;
+}
+
+.forgot-password-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.auth-submit {
+    margin-top: 0;
+}
+
+.auth-switch {
+    margin-top: 63px;
+}
+
+.auth-footer-links {
+    width: 100%;
+    max-width: 430px;
+    margin-top: 0;
+}
+
+@media (max-height: 800px) {
+    .auth-screen:not([hidden]) {
+        gap: 12px;
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    .auth-card {
+        padding-top: 32px !important;
+        padding-bottom: 32px !important;
+    }
+
+    .auth-heading {
+        margin-top: 15px;
+    }
+
+    .auth-input-wrap {
+        margin-bottom: 9px;
+    }
+
+    .auth-options {
+        margin-bottom: 13px;
+    }
+
+    .auth-switch {
+        margin-top: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-screen:not([hidden]) {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .auth-card {
+        padding-left: 22px !important;
+        padding-right: 22px !important;
+    }
+
+    .auth-options {
+        gap: 10px;
+    }
+}
+
+/* Возвращаем ширину и немного уменьшаем высоту полей */
+
+#login-form .auth-input-wrap {
+    width: 100%;
+    min-height: 49px;
+}
+
+#login-form .auth-input-wrap input {
+    height: 47px;
+}
+
+#login-form .auth-password-toggle {
+    height: 36px;
+}
+
+#login-form #login-email {
+    padding-top: 0 !important;
+    padding-bottom: 4px !important;
+    transform: translateY(-2px);
+}
+
+#login-form #login-email::placeholder {
+    line-height: normal;
+}
+
+#login-form #login-password {
+    padding-top: 0 !important;
+    padding-bottom: 4px !important;
+    transform: translateY(-2px);
+}
+
+#login-form #login-password::placeholder {
+    line-height: normal;
+}
+
+.remember-option {
+    gap: 10px;
+}
+
+.remember-option label {
+    position: relative;
+    left: 8px;
+    top: -2px;
+}
+
+.remember-option > span:last-child {
+    position: relative;
+    left: 8px;
+    top: -10px;
+}
+
+.remember-option {
+    position: relative;
+    left: 3px;
+}
+
+#login-form .auth-submit {
+    transform: translateY(-40px);
+}
+
+#forgot-password-button {
+    position: relative;
+    top: -5px;
+}
+
+#login-form .auth-options {
+    align-items: center;
+}
+#login-form .remember-option > span:last-child {
+    line-height: 20px;
+    position: relative;
+    top: -25px;
+    transform: none;
+}
+
+#login-form #forgot-password-button {
+    line-height: 20px;
+    transform: translateY(-18px);
+}
+
+.auth-card {
+    padding-bottom: 30px !important;
+}
+
+/* TEOLA — плашки Telegram и поддержки на экране входа */
+
+.auth-footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 430px;
+    margin-top: 0;
+}
+
+.auth-footer-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    background: linear-gradient(145deg, #1b1915, #11100e);
+    border: 1px solid rgba(217, 154, 67, 0.28);
+    border-radius: 10px;
+
+    color: #eee8dd;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.auth-footer-link:hover {
+    background: linear-gradient(145deg, #252016, #17140f);
+    border-color: rgba(217, 154, 67, 0.6);
+}
+
+.auth-footer-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.auth-footer-icon svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+}
+
+.telegram-footer-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #229ED9;
+    border-radius: 7px;
+}
+
+.telegram-footer-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: #ffffff;
+}
+
+.support-footer-icon svg {
+    fill: none;
+    stroke: #d99a43;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 380px) {
+    .auth-footer-links {
+        gap: 8px;
+    }
+
+    .auth-footer-link {
+        gap: 6px;
+        padding: 0 6px;
+        font-size: 11px;
+    }
+}
+
+/* TEOLA — расстояние между заголовком и описанием входа */
+
+.auth-heading p {
+    margin-top: 2px;
+    transform: translateY(-8px);
+}
+
+/* TEOLA — поднимаем поля входа */
+
+#login-form .auth-input-wrap {
+    transform: translateY(-10px);
+}
+
+/* TEOLA — уменьшаем высоту полей входа */
+
+#login-form .auth-input-wrap {
+    min-height: 43px;
+}
+
+#login-form .auth-input-wrap input {
+    height: 41px;
+}
+
+/* TEOLA — положение переключателя */
+
+.remember-switch {
+    transform: translateY(-15px);
+}
+
+/* TEOLA — точное положение текста регистрации */
+
+.auth-switch {
+    position: relative !important;
+    transform: translateY(8px) !important;
+}
+
+/* TEOLA — кнопки входа через Google и Яндекс */
+
+.social-login {
+    width: 100%;
+    margin-top: 22px;
+}
+
+.social-login-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.social-login-divider span {
+    flex: 1;
+    height: 1px;
+    background: rgba(190, 166, 119, 0.18);
+}
+
+.social-login-divider p {
+    margin: 0;
+    color: #888078;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.social-login-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.social-login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 0 12px;
+    border: 1px solid rgba(190, 166, 119, 0.2);
+    border-radius: 999px;
+    background: linear-gradient(145deg, #1d1b19, #151412);
+    color: #f3eee6;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-login-btn svg {
+    display: block;
+    flex: 0 0 23px;
+    width: 23px;
+    height: 23px;
+}
+
+.social-login-btn:hover {
+    background: linear-gradient(145deg, #28241e, #1b1916);
+    border-color: rgba(210, 177, 115, 0.48);
+}
+
+.social-login-btn:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 380px) {
+    .social-login-buttons {
+        gap: 8px;
+    }
+
+    .social-login-btn {
+        gap: 6px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+}
+
+/* TEOLA — положение разделителя соцсетей */
+
+.social-login-divider {
+    transform: translateY(-40px);
+    margin-bottom: -20px;
+}
+
+/* TEOLA — белый цвет кнопки восстановления пароля */
+
+#forgot-password-button:hover {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+#auth-switch-button:hover,
+#auth-switch-button:hover * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* TEOLA — отступы и выравнивание полей регистрации */
+
+#register-form .auth-input-wrap {
+    margin-top: 10px;
+}
+
+#register-form .auth-input-wrap input {
+    padding-left: 14px !important;
+}
+
+#register-form #register-password,
+#register-form #register-password-repeat {
+    transform: translateY(-3px);
+}
