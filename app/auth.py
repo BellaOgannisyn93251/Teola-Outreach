@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
+from html import escape
 import secrets
 from urllib.parse import urlencode
 
@@ -24,7 +24,7 @@ from app.models import (
     User,
     UserSession,
     EmailVerificationToken,
-    OAuthAccount
+    OAuthAccount,
 )
 from app.security import (
     hash_password,
@@ -34,6 +34,7 @@ from app.security import (
 )
 from app.config import (
     APP_BASE_URL,
+    COOKIE_SECURE,
     DASHBOARD_URL,
     ADMIN_EMAIL,
     GOOGLE_CLIENT_ID,
@@ -78,7 +79,6 @@ class ResendVerificationRequest(BaseModel):
 def create_verification_token(db: Session, user: User):
     now = datetime.now(timezone.utc)
 
-    # Старые ссылки больше не будут действовать.
     old_tokens = db.scalars(
         select(EmailVerificationToken).where(
             EmailVerificationToken.user_id == user.id,
@@ -154,7 +154,11 @@ def get_current_user(
     return user
 
 
-GOOGLE_REDIRECT_URI = "http://127.0.0.1:8001/api/auth/google/callback"
+# =========================================================
+# GOOGLE OAUTH
+# =========================================================
+
+GOOGLE_REDIRECT_URI = f"{APP_BASE_URL}/api/auth/google/callback"
 
 
 @router.get("/google")
@@ -173,7 +177,7 @@ def google_login():
         "response_type": "code",
         "scope": "openid email profile",
         "state": state,
-        "prompt": "select_account"
+        "prompt": "select_account",
     }
 
     response = RedirectResponse(
@@ -185,7 +189,7 @@ def google_login():
         key="google_oauth_state",
         value=state,
         httponly=True,
-        secure=False,
+        secure=COOKIE_SECURE,
         samesite="lax",
         max_age=600,
         path="/api/auth"
@@ -232,10 +236,11 @@ def google_callback(
                 "client_id": GOOGLE_CLIENT_ID,
                 "client_secret": GOOGLE_CLIENT_SECRET,
                 "redirect_uri": GOOGLE_REDIRECT_URI,
-                "grant_type": "authorization_code"
+                "grant_type": "authorization_code",
             },
             timeout=15
         )
+
         token_response.raise_for_status()
 
         token_data = token_response.json()
@@ -253,11 +258,6 @@ def google_callback(
 
     except Exception as exc:
         print("GOOGLE OAUTH ERROR:", repr(exc))
-
-        if "token_response" in locals():
-            print("GOOGLE TOKEN STATUS:", token_response.status_code)
-            print("GOOGLE TOKEN BODY:", token_response.text[:1000])
-
         return finish_redirect("/?google_error=verification_failed")
 
     email = google_user.get("email", "").strip().lower()
@@ -288,12 +288,17 @@ def google_callback(
 
         else:
             full_name = google_user.get("name", "").strip()
+
             first_name = (
                 google_user.get("given_name", "").strip()
                 or full_name
                 or email.split("@")[0]
             )
-            last_name = google_user.get("family_name", "").strip() or None
+
+            last_name = (
+                google_user.get("family_name", "").strip()
+                or None
+            )
 
             user = User(
                 first_name=first_name[:100],
@@ -314,6 +319,7 @@ def google_callback(
                 provider_user_id=google_id
             )
         )
+
     if not user or not user.is_active:
         db.rollback()
         return finish_redirect("/?google_error=account_unavailable")
@@ -345,7 +351,7 @@ def google_callback(
         key=SESSION_COOKIE,
         value=raw_session_token,
         httponly=True,
-        secure=False,
+        secure=COOKIE_SECURE,
         samesite="lax",
         max_age=SESSION_DAYS * 24 * 60 * 60,
         path="/"
@@ -358,7 +364,12 @@ def google_callback(
 
     return response
 
-YANDEX_REDIRECT_URI = "http://127.0.0.1:8001/api/auth/yandex/callback"
+
+# =========================================================
+# YANDEX OAUTH
+# =========================================================
+
+YANDEX_REDIRECT_URI = f"{APP_BASE_URL}/api/auth/yandex/callback"
 
 
 @router.get("/yandex")
@@ -385,7 +396,7 @@ def yandex_login():
         key="yandex_oauth_state",
         value=state,
         httponly=True,
-        secure=False,
+        secure=COOKIE_SECURE,
         samesite="lax",
         max_age=600,
         path="/api/auth",
@@ -404,7 +415,7 @@ def yandex_callback(
 ):
     def finish_redirect(error_code):
         response = RedirectResponse(
-            url=f"/?yandex_error={error_code}",
+            url=f"{DASHBOARD_URL}/?yandex_error={error_code}",
             status_code=303,
         )
         response.delete_cookie(
@@ -469,6 +480,7 @@ def yandex_callback(
 
         if oauth_account:
             user = db.get(User, oauth_account.user_id)
+
         else:
             user = db.scalar(
                 select(User).where(User.email == email)
@@ -477,6 +489,7 @@ def yandex_callback(
             if user:
                 if not user.email_verified or not user.is_active:
                     return finish_redirect("email_conflict")
+
             else:
                 first_name = (
                     profile.get("first_name")
@@ -531,7 +544,7 @@ def yandex_callback(
             key=SESSION_COOKIE,
             value=raw_session_token,
             httponly=True,
-            secure=False,
+            secure=COOKIE_SECURE,
             samesite="lax",
             max_age=SESSION_DAYS * 24 * 60 * 60,
             path="/",
@@ -544,9 +557,15 @@ def yandex_callback(
 
         return response
 
-    except Exception:
+    except Exception as exc:
+        print("YANDEX OAUTH ERROR:", repr(exc))
         db.rollback()
         return finish_redirect("account_error")
+
+
+# =========================================================
+# REGISTRATION
+# =========================================================
 
 @router.post("/register")
 def register(
@@ -562,7 +581,11 @@ def register(
     if existing_user:
         raise HTTPException(
             status_code=409,
-            detail="Аккаунт с такой почтой уже существует. Если почта ещё не подтверждена, запроси новое письмо."
+            detail=(
+                "Аккаунт с такой почтой уже существует. "
+                "Если почта ещё не подтверждена, "
+                "запроси новое письмо."
+            )
         )
 
     user = User(
@@ -582,16 +605,24 @@ def register(
 
     try:
         send_user_verification_email(user, verification_url)
+
     except Exception as exc:
         print("EMAIL SEND ERROR:", repr(exc))
+
         raise HTTPException(
             status_code=503,
-            detail="Аккаунт создан, но письмо отправить не удалось. Попробуй запросить письмо повторно."
+            detail=(
+                "Аккаунт создан, но письмо отправить не удалось. "
+                "Попробуй запросить письмо повторно."
+            )
         )
 
     return {
         "success": True,
-        "message": "Аккаунт создан. Проверь почту и перейди по ссылке для подтверждения.",
+        "message": (
+            "Аккаунт создан. Проверь почту и перейди "
+            "по ссылке для подтверждения."
+        ),
         "user": {
             "id": user.id,
             "first_name": user.first_name,
@@ -602,6 +633,10 @@ def register(
         "email_delivery": "sent"
     }
 
+
+# =========================================================
+# RESEND VERIFICATION EMAIL
+# =========================================================
 
 @router.post("/resend-verification")
 def resend_verification(
@@ -617,57 +652,20 @@ def resend_verification(
     if not user or user.email_verified or not user.is_active:
         return {
             "success": True,
-            "message": "Если аккаунт существует и почта ещё не подтверждена, письмо будет отправлено."
+            "message": (
+                "Если аккаунт существует и почта ещё не "
+                "подтверждена, письмо будет отправлено."
+            )
         }
 
     verification_url = create_verification_token(db, user)
 
     try:
         send_user_verification_email(user, verification_url)
+
     except Exception as exc:
         print("EMAIL RESEND ERROR:", repr(exc))
-        raise HTTPException(
-            status_code=503,
-            detail="Не удалось отправить письмо. Попробуй позже."
-        )
 
-    return {
-        "success": True,
-        "message": "Письмо для подтверждения отправлено."
-    }
-    if not user or user.email_verified or not user.is_active:
-        return {
-            "success": True,
-            "message": "Если аккаунт существует и почта ещё не подтверждена, письмо будет отправлено."
-        }
-
-    verification_url = create_verification_token(db, user)
-
-    try:
-        send_user_verification_email(user, verification_url)
-    except Exception as exc:
-        print("EMAIL RESEND ERROR:", repr(exc))
-        raise HTTPException(
-            status_code=503,
-            detail="Не удалось отправить письмо. Попробуй позже."
-        )
-
-    return {
-        "success": True,
-        "message": "Письмо для подтверждения отправлено."
-    }
-    # Не раскрываем, существует ли аккаунт с такой почтой.
-    if not user or user.email_verified or not user.is_active:
-        return {
-            "success": True,
-            "message": "Если аккаунт существует и почта ещё не подтверждена, письмо будет отправлено."
-        }
-
-    verification_url = create_verification_token(db, user)
-
-    try:
-        send_user_verification_email(user, verification_url)
-    except Exception:
         raise HTTPException(
             status_code=503,
             detail="Не удалось отправить письмо. Попробуй позже."
@@ -678,6 +676,10 @@ def resend_verification(
         "message": "Письмо для подтверждения отправлено."
     }
 
+
+# =========================================================
+# EMAIL VERIFICATION
+# =========================================================
 
 @router.get("/verify-email", response_class=HTMLResponse)
 def verify_email(
@@ -699,13 +701,22 @@ def verify_email(
         return HTMLResponse(
             content="""
                 <html>
-                    <head><meta charset="UTF-8"><title>Teola Outreach</title></head>
-                    <body style="font-family:Arial,sans-serif;background:#111;color:#fff;
-                    display:flex;justify-content:center;align-items:center;min-height:90vh;">
-                        <div style="text-align:center;max-width:500px;padding:30px;">
+                    <head>
+                        <meta charset="UTF-8">
+                        <title>Teola Outreach</title>
+                    </head>
+                    <body style="font-family:Arial,sans-serif;
+                    background:#111;color:#fff;display:flex;
+                    justify-content:center;align-items:center;
+                    min-height:90vh;">
+                        <div style="text-align:center;
+                        max-width:500px;padding:30px;">
                             <h2>Ссылка недействительна</h2>
-                            <p>Возможно, срок действия ссылки истёк или она уже использована.
-                            Запроси новое письмо для подтверждения.</p>
+                            <p>
+                                Возможно, срок действия ссылки истёк
+                                или она уже использована.
+                                Запроси новое письмо для подтверждения.
+                            </p>
                         </div>
                     </body>
                 </html>
@@ -732,21 +743,34 @@ def verify_email(
             <html lang="ru">
                 <head>
                     <meta charset="UTF-8">
-                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <meta name="viewport"
+                          content="width=device-width, initial-scale=1.0">
                     <title>Почта подтверждена — Teola Outreach</title>
                 </head>
-                <body style="margin:0;background:#111;color:#fff;font-family:Arial,sans-serif;
-                display:flex;justify-content:center;align-items:center;min-height:100vh;">
-                    <div style="text-align:center;max-width:500px;padding:30px;">
-                        <h1 style="color:#d69a45;">Почта подтверждена!</h1>
+                <body style="margin:0;background:#111;color:#fff;
+                font-family:Arial,sans-serif;display:flex;
+                justify-content:center;align-items:center;
+                min-height:100vh;">
+                    <div style="text-align:center;
+                    max-width:500px;padding:30px;">
+                        <h1 style="color:#d69a45;">
+                            Почта подтверждена!
+                        </h1>
                         <p>Регистрация в Teola Outreach завершена.</p>
-                        <p>Теперь ты можешь вернуться в приложение и войти в аккаунт.</p>
+                        <p>
+                            Теперь ты можешь вернуться в приложение
+                            и войти в аккаунт.
+                        </p>
                     </div>
                 </body>
             </html>
         """
     )
 
+
+# =========================================================
+# LOGIN
+# =========================================================
 
 @router.post("/login")
 def login(
@@ -760,7 +784,10 @@ def login(
         select(User).where(User.email == email)
     )
 
-    if not user or not verify_password(data.password, user.password_hash):
+    if not user or not verify_password(
+        data.password,
+        user.password_hash
+    ):
         raise HTTPException(
             status_code=401,
             detail="Неверная почта или пароль"
@@ -779,7 +806,11 @@ def login(
         )
 
     raw_token = generate_token()
-    expires_at = datetime.now(timezone.utc) + timedelta(days=SESSION_DAYS)
+
+    expires_at = (
+        datetime.now(timezone.utc)
+        + timedelta(days=SESSION_DAYS)
+    )
 
     user_session = UserSession(
         user_id=user.id,
@@ -794,7 +825,7 @@ def login(
         key=SESSION_COOKIE,
         value=raw_token,
         httponly=True,
-        secure=False,
+        secure=COOKIE_SECURE,
         samesite="lax",
         max_age=SESSION_DAYS * 24 * 60 * 60,
         path="/"
@@ -811,6 +842,10 @@ def login(
         }
     }
 
+
+# =========================================================
+# LOGOUT
+# =========================================================
 
 @router.post("/logout")
 def logout(
@@ -847,6 +882,10 @@ def logout(
     }
 
 
+# =========================================================
+# CURRENT USER
+# =========================================================
+
 @router.get("/me")
 def get_me(user: User = Depends(get_current_user)):
     return {
@@ -861,6 +900,10 @@ def get_me(user: User = Depends(get_current_user)):
         }
     }
 
+
+# =========================================================
+# PROFILE UPDATE
+# =========================================================
 
 class ProfileUpdateRequest(BaseModel):
     first_name: str = Field(min_length=1, max_length=100)
@@ -909,11 +952,11 @@ def update_profile(
     }
 
 
-# ===== ПОДКЛЮЧЕНИЕ GMAIL ДЛЯ ОТПРАВКИ ПИСЕМ =====
+# =========================================================
+# GMAIL CONNECTION FOR EMAIL SENDING
+# =========================================================
 
-GMAIL_REDIRECT_URI = (
-    "http://127.0.0.1:8001/api/auth/gmail/callback"
-)
+GMAIL_REDIRECT_URI = f"{APP_BASE_URL}/api/auth/gmail/callback"
 
 
 @router.get("/gmail/connect")
@@ -953,7 +996,7 @@ def gmail_connect(
         key="gmail_oauth_state",
         value=state,
         httponly=True,
-        secure=False,
+        secure=COOKIE_SECURE,
         samesite="lax",
         max_age=600,
         path="/api/auth/gmail"
@@ -1017,52 +1060,54 @@ def gmail_callback(
                 "Нужно повторно выдать разрешение."
             )
 
-        env_path = Path(__file__).resolve().parent.parent / ".env"
-
-        env_lines = (
-            env_path.read_text(encoding="utf-8").splitlines()
-            if env_path.exists()
-            else []
-        )
-
-        settings = {
-            "GMAIL_SENDER_EMAIL": user.email,
-            "GMAIL_REFRESH_TOKEN": refresh_token,
-        }
-
-        for key, value in settings.items():
-            new_line = f'{key}="{value}"'
-
-            for index, line in enumerate(env_lines):
-                if line.strip().startswith(f"{key}="):
-                    env_lines[index] = new_line
-                    break
-            else:
-                env_lines.append(new_line)
-
-        env_path.write_text(
-            "\n".join(env_lines) + "\n",
-            encoding="utf-8"
-        )
-
-        print("GMAIL SETTINGS: saved to .env")
+        safe_sender_email = escape(user.email, quote=True)
+        safe_refresh_token = escape(refresh_token, quote=True)
 
     except Exception as exc:
         print("GMAIL OAUTH ERROR:", repr(exc))
+
         raise HTTPException(
             status_code=500,
             detail="Не удалось подключить Gmail. Проверь терминал."
         )
 
     response = HTMLResponse(
-        """
+        f"""
+        <!DOCTYPE html>
         <html lang="ru">
-            <head><meta charset="UTF-8"></head>
-            <body style="font-family:Arial;background:#111;color:#fff;
-                         text-align:center;padding:60px 20px;">
-                <h2 style="color:#d69a45;">Gmail подключён!</h2>
-                <p>Вернись в PyCharm и проверь терминал.</p>
-                <p>Токен будет нужен для настройки отправки писем.</p>
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport"
+                      content="width=device-width, initial-scale=1.0">
+                <title>Gmail подключён — Teola Outreach</title>
+            </head>
+            <body style="font-family:Arial,sans-serif;
+                         background:#111;color:#fff;
+                         padding:40px 20px;max-width:760px;margin:0 auto;">
+                <h2 style="color:#d69a45;">Gmail подключён</h2>
+
+                <p>
+                    Скопируй значения ниже и вручную добавь их
+                    в Environment Variables в настройках Render.
+                    Не отправляй эти значения никому.
+                </p>
+
+                <label>GMAIL_SENDER_EMAIL</label>
+
+                <textarea readonly
+                    style="display:block;width:100%;box-sizing:border-box;
+                    min-height:44px;margin:8px 0 20px;padding:12px;">{safe_sender_email}</textarea>
+
+                <label>GMAIL_REFRESH_TOKEN</label>
+
+                <textarea readonly
+                    style="display:block;width:100%;box-sizing:border-box;
+                    min-height:100px;margin:8px 0 20px;padding:12px;">{safe_refresh_token}</textarea>
+
+                <p style="color:#d69a45;">
+                    После добавления переменных сохрани настройки Render.
+                    Токен не сохраняется автоматически в приложении.
+                </p>
             </body>
         </html>
         """
@@ -1074,4 +1119,3 @@ def gmail_callback(
     )
 
     return response
-
